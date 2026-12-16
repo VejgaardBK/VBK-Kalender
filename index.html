@@ -9,9 +9,63 @@ main,section,.split,.list,.panel,.admin,.footerbar,.itembody,.hero>div:first-chi
 @media(max-width:620px){.hero{gap:10px}.nav{max-width:100%;flex-wrap:wrap}.tabs{min-width:0}.tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}.item{max-width:100%;min-width:0}.item .button{flex-shrink:0}.field{min-width:0;flex-basis:calc(50% - 9px)}.field.search{flex-basis:100%}.filters{min-width:0}.footerbar>div{max-width:100%}.admin .actions{max-width:100%}.modal{max-width:calc(100vw - 24px)}}
 @media(max-width:620px){html,body{max-width:100%;overflow-x:hidden}main{overflow-x:clip}.itembody{overflow-wrap:anywhere;word-break:normal}.nav,.preview,.legend,.footerbar,.actions{overflow-wrap:anywhere}.formgrid fieldset{min-width:0}.hero .brand{letter-spacing:.04em}}
 .deadlineitem{border-left:3px solid var(--type);padding-left:9px}.deadlineitem small{color:var(--type)}
+
+/* Match the club's Zakobo site: restrained green headings, white surfaces,
+   simple rectangular controls and calendar grid. The site owns the photo banner. */
+:root{--green:#24964e;--dark:#1d6b3b;--ink:#383b3a;--muted:#626a65;--line:#e1e5e2;--bg:#fff;--radius:3px}
+body{background:#fff;color:var(--ink);font:15px/1.5 Arial,"Helvetica Neue",sans-serif}
+main{width:100%;max-width:1370px;margin:0 auto;padding:24px 12px 32px}
+.hero{background:none;color:var(--green);border-radius:0;padding:0 0 15px;display:block;border-bottom:1px solid var(--line);overflow:visible}
+.hero h1{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:0;text-transform:uppercase;line-height:1.2;margin:0}
+.hero p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.preview{margin:12px 0 18px;gap:8px;flex-wrap:wrap;line-height:1.45}
+.preview strong{border-radius:2px}
+.panel{padding:0 0 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 0 15px}
+.filters{gap:12px}
+label,legend{font-size:13px;font-weight:600;color:#484c49}
+input,select,textarea,.button,.tabs button{border-radius:3px;border-color:#d6dbd7}
+.button{font-weight:600}
+.button.primary,.tabs button.active{background:#237f44;border-color:#237f44}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:3px;padding:0;gap:0;max-width:100%}
+.tabs button{border-radius:0;border-right:1px solid var(--line);font-size:14px}
+.tabs button:last-child{border-right:0}
+.nav h2{color:#454945;font-size:21px;letter-spacing:0;min-width:0}
+.bar{margin:14px 0 10px}
+.calendar{border-radius:3px;grid-template-columns:repeat(7,minmax(0,1fr));border-color:#dce1dd;background:#dce1dd}
+.weekday{background:#f1f3f1;color:#4f5651;font-size:12px;letter-spacing:0;padding:9px 3px}
+.cell{min-height:110px;padding:5px}
+.cell.outside{background:#fafafa;color:#8a8e8a}
+.event{border-radius:2px}
+.split{grid-template-columns:minmax(0,1fr) minmax(205px,245px);gap:18px}
+.aside{padding:12px 14px;border:1px solid var(--line);border-radius:3px}
+.aside h3{color:#237f44;font-size:16px;letter-spacing:0}
+.deadlineitem{border-radius:0}
+.item,.datebox,.tag,.admin,.empty,.detail div,.modal{border-radius:3px}
+.modal h2{letter-spacing:0}
+.legend{margin-top:12px}
+.toggle{white-space:normal}
+@media(max-width:1100px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .aside{display:block;margin-top:8px}
+  .aside #upcoming{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .aside #upcoming .deadlineitem{border-top:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:720px){
+  main{padding:14px 6px 24px}
+  .hero{padding:0 0 12px}
+  .filters{gap:8px}
+  .nav{gap:5px}
+  .nav h2{font-size:18px}
+  .cell{min-height:81px;padding:3px}
+  .weekday{font-size:10px}
+  .tabs button{font-size:12px;padding:8px 4px}
+  .aside #upcoming{grid-template-columns:minmax(0,1fr)}
+}
+@media print{main{padding:0}.hero{border:0}.preview,.aside,.admin{display:none!important}}
+
 </style></head>
 <body><main>
-<header class="hero"><div><div class="brand">VEJGAARD BADMINTON KLUB</div><h1>Klubkalender</h1><p>Stævner, holdkampe og fællesskab – samlet ét sted.</p></div><div class="mark" aria-label="VBK">VBK</div></header>
+<header class="hero"><h1>Klubkalender</h1><p>Stævner, holdkampe og klubarrangementer</p></header>
 <div class="preview"><strong>Testversion – ikke officiel kalender</strong><span>Udsnit af BadmintonPlayers sæsonplan fra 16. december 2026. Eksempler er mærket tydeligt; endnu ingen liveopdatering.</span></div>
 <div class="panel"><div class="filters"><label class="field">Målgruppe<select id="audience"><option value="">Alle målgrupper</option><option>Ungdom</option><option>Senior</option><option>Motionister</option><option>Alle i klubben</option></select></label><label class="field">Arrangementstype<select id="category"><option value="">Alle arrangementer</option><option>Stævne</option><option>Holdkamp</option><option>Socialt</option><option>Klubarrangement</option><option>Træningslejr</option></select></label><label class="field search">Søg<input id="search" placeholder="Søg efter stævne, sted eller hold"></label><button class="button" id="reset">Nulstil filtre</button></div><label class="toggle"><input id="showDemo" type="checkbox" checked> Vis eksempelarrangementer (ikke officielle datoer)</label></div>
 <div class="bar"><div class="tabs" role="group" aria-label="Visning"><button data-view="month" class="active">Måned</button><button data-view="list">Liste</button><button data-view="deadlines">Tilmeldingsfrister</button></div><div class="nav"><button id="prev" class="button" aria-label="Forrige måned">‹</button><h2 id="monthLabel"></h2><button id="next" class="button" aria-label="Næste måned">›</button><button id="today" class="button">I dag</button></div></div>
