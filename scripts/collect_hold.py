@@ -7,7 +7,9 @@ def plain(s):return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",s))).s
 def league(client,season,sub,group="",age="",region=""):
     b=dict(ageGroupID=str(age),clubID=str(CLUB),leagueGroupID=str(group),leagueGroupTeamID="",leagueMatchID="",playerID="",regionID=str(region),seasonID=str(season),subPage=str(sub),callbackcontextkey=client.key)
     d=json.loads(client.request("/SportsResults/Components/WebService1.asmx/GetLeagueStanding",b,"POST"))["d"]
-    if not d.get("Html") or d.get("ListTruncated") is True:raise ValueError("Empty/truncated public league response")
+    print("League response",sub,"group",group,"count",d.get("Count"),"truncated",d.get("ListTruncated"),"htmlLength",len(d.get("Html") or ""),flush=True)
+    if not d.get("Html"):raise ValueError("Empty public league response")
+    if d.get("ListTruncated") is True and sub!=6:raise ValueError("Truncated public league detail response")
     return d["Html"]
 def rows(h):return re.findall(r"<tr\b[^>]*>.*?</tr>",h,re.I|re.S)
 def values(row,cl):
