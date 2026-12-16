@@ -1,0 +1,24 @@
+name: VBK kalender – datatest
+on:
+  push:
+    branches: [kalender-data-test]
+    paths: ['.github/workflows/kalender-data-test.yml', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tournament-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -v
+      - run: python scripts/collect_tournaments.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-calendar-test
+          path: data-test/tournaments.json
+          retention-days: 7
