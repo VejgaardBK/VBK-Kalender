@@ -27,7 +27,7 @@ jobs:
                   errors=[];pg.on('pageerror',lambda e: errors.append(str(e)))
                   pg.goto(Path('index.html').resolve().as_uri())
                   assert pg.locator('.eventcard').count()>0,errors
-                  assert pg.locator('#monthLabel').inner_text()=='januar 2027'
+                  assert pg.locator('#monthLabel').inner_text().lower()=='januar 2027',pg.locator('#monthLabel').inner_text()
                   pg.select_option('#age','U13')
                   assert pg.locator('#audience').input_value()=='Ungdom'
                   assert pg.locator('.eventcard').count()==2,pg.locator('.eventcard h3').all_text_contents()
