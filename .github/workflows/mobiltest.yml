@@ -1,0 +1,62 @@
+name: VBK kalender – mobiltest
+"on":
+  push:
+    branches: [mobil-feedback-test]
+    paths: ['index.html', '.github/workflows/mobiltest.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test mobile cards and age filters
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for width in [390,320,1280]:
+                  pg=b.new_page(viewport={'width':width,'height':844},locale='da-DK')
+                  errors=[];pg.on('pageerror',lambda e: errors.append(str(e)))
+                  pg.goto(Path('index.html').resolve().as_uri())
+                  assert pg.locator('.eventcard').count()>0,errors
+                  assert pg.locator('#monthLabel').inner_text()=='januar 2027'
+                  pg.select_option('#age','U13')
+                  assert pg.locator('#audience').input_value()=='Ungdom'
+                  assert pg.locator('.eventcard').count()==2,pg.locator('.eventcard h3').all_text_contents()
+                  pg.locator('.dayselect[aria-label^="9. jan. 2027"]').click()
+                  assert pg.locator('#cards .eventcard').count()==1
+                  assert 'Gug' in pg.locator('.eventcard h3').inner_text()
+                  assert pg.locator('.eventcard a').count()==2
+                  assert pg.get_by_role('link',name='Tilmeld på BadmintonPlayer').get_attribute('href').endswith('#118477')
+                  pg.locator('.eventcard summary').click()
+                  assert pg.locator('.eventcard details').evaluate('(e)=>e.open')
+                  assert not pg.locator('dialog').count()
+                  pg.locator('#cards .cards-heading button').click()
+                  pg.select_option('#age','U19')
+                  assert pg.locator('.eventcard').count()==2,pg.locator('.eventcard h3').all_text_contents()
+                  pg.select_option('#age','U9')
+                  assert pg.locator('.eventcard').count()==2
+                  pg.click('#reset')
+                  assert pg.locator('#age').input_value()==''
+                  if width<721:
+                      assert not pg.locator('.calendar .event').first.is_visible()
+                      assert pg.locator('.daymarkers').first.is_visible()
+                  else:
+                      assert pg.locator('.calendar .event').first.is_visible()
+                      pg.locator('.calendar .event').first.click()
+                      assert pg.locator('.eventcard details[open]').count()==1
+                  sizes=pg.evaluate('({width:innerWidth,scroll:document.documentElement.scrollWidth})')
+                  assert sizes['scroll']<=sizes['width']+1,sizes
+                  assert not errors,errors
+                  print(width,'OK',sizes)
+                  pg.close()
+              b.close()
+          PY
