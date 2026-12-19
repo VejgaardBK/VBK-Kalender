@@ -1,0 +1,22 @@
+// Erstat kun funktionen doGet i Kode.gs (Badminton Aalborg – Årshjul).
+// Behold alle øvrige funktioner og Index.html.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.format === 'vbk-json') {
+    // Whitelist: kun felter, der allerede er offentlige på årshjulets hjemmeside.
+    // Ingen redigeringsnøgler, link med redigeringsnøgle eller rå rækker.
+    const fields = ['id','club','name','type','target','start','end','startTime','endTime','deadline','place','description','link','status'];
+    const events = listEvents().map(function(event) {
+      return Object.fromEntries(fields.map(function(key) {
+        return [key, String(event[key] || '')];
+      }));
+    });
+    const output = JSON.stringify({schema:'badminton-aalborg-public-v1', events:events});
+    if (p.callback && /^vbkFeed_[0-9a-f]{24}$/.test(p.callback)) {
+      return ContentService.createTextOutput(p.callback + '(' + output.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(output).setMimeType(ContentService.MimeType.JSON);
+  }
+  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Badminton Aalborg – Fælles årshjul');
+}
