@@ -127,7 +127,16 @@ function color(el,c){const [ink,tint]=theme[c]||["#53685a","#edf2ee"];el.style.s
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dt(s){return new Date(s+"T12:00:00")}
 function fmt(s){return s?dt(s).toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"}):""}
-function range(e){return fmt(e.start)+(e.end&&e.end!==e.start?" – "+fmt(e.end):"")+(e.time?" kl. "+e.time:"")}
+function dateSpans(e,whole=false){
+  const age=$("age").value;
+  if(whole||!age||!filteredClasses(e).length)return [{start:e.start,end:e.end||e.start}];
+  const rows=filteredClasses(e).map(r=>({start:r.start,end:r.end||r.start})).sort((a,b)=>a.start.localeCompare(b.start)),spans=[];
+  for(const r of rows){const prev=spans.at(-1);if(prev&&r.start<=dayAfter(prev.end)){if(r.end>prev.end)prev.end=r.end}else spans.push({...r})}
+  return spans;
+}
+function eventStart(e){return dateSpans(e)[0].start}
+function hasNarrowerDates(e){const spans=dateSpans(e);return spans.length!==1||spans[0].start!==e.start||spans[0].end!==(e.end||e.start)}
+function range(e){return dateSpans(e).map(r=>fmt(r.start)+(r.end!==r.start?" – "+fmt(r.end):"")).join(" · ")+(e.time?" kl. "+e.time:"")}
 function ageCodes(s){return (String(s||"").toUpperCase().match(/\bU0?\d{1,2}\b/g)||[]).map(x=>"U"+Number(x.slice(1)))}
 function filteredClasses(e){const a=$("age").value;return (e.classes||[]).filter(r=>!a||ageCodes(r.ranks).includes(a))}
 function categoryOf(e){return ["Socialt","Træningslejr","Klubmesterskab"].includes(e.category)?"Klubarrangement":e.category}
@@ -143,20 +152,21 @@ function registration(e){
   return null;
 }
 function match(e){let a=$("audience").value,c=$("category").value;return ageMatch(e)&&(!e.demo||$("showDemo").checked)&&(!a||e.audiences.includes(a)||e.audiences.includes("Alle i klubben"))&&(!c||categoryOf(e)===c)}
-function all(){return [...base,...examples,...manual].filter(match).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title,"da"))}
+function all(){return [...base,...examples,...manual].filter(match).sort((a,b)=>eventStart(a).localeCompare(eventStart(b))||a.title.localeCompare(b.title,"da"))}
 function monthRange(){const y=cursor.getFullYear(),m=cursor.getMonth();return [iso(new Date(y,m,1)),iso(new Date(y,m+1,0))]}
-function overlap(e,a,b){if($("age").value&&!teamAgeMatch(e))return filteredClasses(e).some(r=>r.start<=b&&r.end>=a);return e.start<=b&&(e.end||e.start)>=a}
-function visible(){const [a,b]=monthRange();return all().filter(e=>view==="deadlines"?e.deadline&&e.deadline>=today&&e.deadline>=a&&e.deadline<=b:overlap(e,a,b)).sort((x,y)=>view==="deadlines"?x.deadline.localeCompare(y.deadline):x.start.localeCompare(y.start))}
+function overlap(e,a,b){if(!ageMatch(e))return false;return dateSpans(e).some(r=>r.start<=b&&r.end>=a)}
+function visible(){const [a,b]=monthRange();return all().filter(e=>view==="deadlines"?e.deadline&&e.deadline>=today&&e.deadline>=a&&e.deadline<=b:overlap(e,a,b)).sort((x,y)=>view==="deadlines"?x.deadline.localeCompare(y.deadline):eventStart(x).localeCompare(eventStart(y)))}
 function tag(text,c){return color(E("span",text,"tag"),c)}
 
 function validUrl(url){try{let u=new URL(url);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
 function link(text,url,cls="button"){let a=E("a",text,cls);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
-function card(e, date=e.start){
+function card(e, date=eventStart(e)){
   let row=color(E("article",undefined,"item eventcard"),audienceColor(e));row.id="event-card-"+e.id;row.tabIndex=-1;
   let db=E("div",undefined,"datebox");db.append(E("b",String(dt(date).getDate())),E("span",dt(date).toLocaleDateString("da",{month:"short"})));
   let body=E("div",undefined,"itembody");body.append(E("span",categoryOf(e),"tag neutral"),tag(e.audiences.join(" · "),audienceColor(e)));
   if(e.demo)body.append(E("span","Eksempel","tag neutral"));
-  body.append(E("h3",eventTitle(e)),E("p",range(e)+(e.place?" · "+e.place:"")));
+  const age=$("age").value,filtered=Boolean(age&&filteredClasses(e).length);
+  body.append(E("h3",eventTitle(e)),E("p",(filtered?age+" · Spilledag"+(dateSpans(e).some(r=>r.start!==r.end)||dateSpans(e).length>1?"e":"")+": ":"")+range(e)+(e.place?" · "+e.place:"")));
   const rows=filteredClasses(e), ages=[...new Set(rows.flatMap(r=>ageCodes(r.ranks)))].sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)));
   if(ages.length)body.append(E("p",ages.join(" · "),"age-line"));
   const status=registration(e);
@@ -178,7 +188,7 @@ function card(e, date=e.start){
   if(e.source)details.append(E("p",e.source,"small"));
   if(e.notes)details.append(E("p",e.notes));
   if(rows.length){for(let r of rows){let p=E("div",undefined,"ranks");p.append(E("b",fmt(r.start)+(r.end!==r.start?" – "+fmt(r.end):"")),E("span",r.ranks));details.append(p)}}
-  if(!e.demo){let tools=E("div",undefined,"card-actions");tools.append(button("Tilføj til kalender",()=>downloadICS([e])));if(e.deadline)tools.append(button("Hent tilmeldingsfrist",()=>downloadICS([e],true)));details.append(tools)}
+  if(!e.demo){let tools=E("div",undefined,"card-actions");tools.append(button(filtered?"Hent "+age+"-spilledag"+(dateSpans(e).length>1||dateSpans(e).some(r=>r.start!==r.end)?"e":""):"Tilføj til kalender",()=>downloadICS([e])));if(hasNarrowerDates(e))tools.append(button("Hent hele stævnet",()=>downloadICS([e],false,true)));if(e.deadline)tools.append(button("Hent tilmeldingsfrist",()=>downloadICS([e],true)));details.append(tools)}
   body.append(details);row.append(db,body);return row
 }
 function deadlineRow(e){
@@ -191,8 +201,8 @@ function deadlineRow(e){
 }
 function showCard(e,key=""){
   const [a,b]=monthRange();
-  if(view==="month"){if(key&&key>=a&&key<=b)selectedDay=key;else if(!overlap(e,a,b)){cursor=dt(e.start);cursor.setDate(1);selectedDay=e.start;}else selectedDay=""}
-  else if(view==="deadlines"||!visible().some(x=>x.id===e.id)){view="month";cursor=dt(e.start);cursor.setDate(1);selectedDay=""}
+  if(view==="month"){if(key&&key>=a&&key<=b)selectedDay=key;else if(!overlap(e,a,b)){cursor=dt(eventStart(e));cursor.setDate(1);selectedDay=eventStart(e);}else selectedDay=""}
+  else if(view==="deadlines"||!visible().some(x=>x.id===e.id)){view="month";cursor=dt(eventStart(e));cursor.setDate(1);selectedDay=""}
   selectedEvent=e.id;render();
   const target=$("event-card-"+e.id);if(target){target.focus({preventScroll:true});target.scrollIntoView({behavior:"smooth",block:"nearest"})}
 }
@@ -204,6 +214,7 @@ function selectDay(key){
 function render(){
   const es=visible(),res=$("results"),cards=$("cards");res.replaceChildren();cards.replaceChildren();
   $("monthLabel").textContent=cursor.toLocaleDateString("da-DK",{month:"long",year:"numeric"});
+  $("exportCal").textContent=view==="deadlines"?"Hent tilmeldingsfrister":$("age").value?"Hent iCal – "+$("age").value:"Hent iCal";
   $("count").textContent=es.length+" "+(view==="deadlines"?"tilmeldingsfrister":"arrangementer")+" i måneden";
   document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-pressed",b.dataset.view===view)});
   if(view==="month"){
@@ -221,7 +232,7 @@ function render(){
     }res.append(cal);
     const heading=E("div",undefined,"cards-heading");heading.append(E("h2",selectedDay?"Arrangementer "+fmt(selectedDay):"Månedens arrangementer"));if(selectedDay)heading.append(button("Vis hele måneden",()=>{selectedDay="";selectedEvent="";render()}));cards.append(heading);
     const list=E("div",undefined,"list");const shown=selectedDay?items.filter(e=>overlap(e,selectedDay,selectedDay)):es;
-    if(!shown.length)list.append(E("p","Ingen arrangementer med de valgte filtre.","empty"));else shown.forEach(e=>list.append(card(e,selectedDay||e.start)));cards.append(list)
+    if(!shown.length)list.append(E("p","Ingen arrangementer med de valgte filtre.","empty"));else shown.forEach(e=>list.append(card(e,selectedDay||eventStart(e))));cards.append(list)
   }else{
     let list=E("div",undefined,view==="deadlines"?"deadline-list":"list");if(!es.length)list.append(E("div","Ingen "+(view==="deadlines"?"kommende tilmeldingsfrister":"arrangementer")+" i denne måned med de valgte filtre.","empty"));else es.forEach(e=>list.append(view==="deadlines"?deadlineRow(e):card(e)));res.append(list)
   }
@@ -231,7 +242,8 @@ function render(){
 function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=E("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
 function escapeICS(s){return String(s||"").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
 function dayAfter(s){let d=dt(s);d.setDate(d.getDate()+1);return iso(d)}
-function downloadICS(events,deadline=false){let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VBK//Kalenderprototype//DA","CALSCALE:GREGORIAN"];for(let e of events.filter(e=>!e.demo&&(!deadline||e.deadline))){let d=deadline?e.deadline:e.start,last=deadline?d:e.end||d;lines.push("BEGIN:VEVENT","UID:"+e.id+(deadline?"-deadline":"")+"@vbk-kalender-prototype","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),"DTSTART;VALUE=DATE:"+d.replace(/-/g,""),"DTEND;VALUE=DATE:"+dayAfter(last).replace(/-/g,""),"SUMMARY:"+escapeICS((deadline?"Tilmeldingsfrist: ":"")+eventTitle(e)),"LOCATION:"+escapeICS(e.place),"DESCRIPTION:"+escapeICS([e.time?"Starttid: "+e.time:"",e.audiences.join(", "),e.notes,e.url].filter(Boolean).join("\n")),"END:VEVENT")}lines.push("END:VCALENDAR");download("VBK-kalender.ics",lines.join("\r\n")+"\r\n","text/calendar;charset=utf-8")}
+function buildICS(events,deadline=false,whole=false){let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VBK//Kalenderprototype//DA","CALSCALE:GREGORIAN"];for(let e of events.filter(e=>!e.demo&&(!deadline||e.deadline))){const spans=deadline?[{start:e.deadline,end:e.deadline}]:dateSpans(e,whole),narrow=!deadline&&!whole&&hasNarrowerDates(e);for(const span of spans){let d=span.start,last=span.end;lines.push("BEGIN:VEVENT","UID:"+e.id+(deadline?"-deadline":narrow?"-"+$("age").value+"-"+d:"")+"@vbk-kalender-prototype","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),"DTSTART;VALUE=DATE:"+d.replace(/-/g,""),"DTEND;VALUE=DATE:"+dayAfter(last).replace(/-/g,""),"SUMMARY:"+escapeICS((deadline?"Tilmeldingsfrist: ":"")+eventTitle(e)+(narrow?" · "+$("age").value:"")),"LOCATION:"+escapeICS(e.place),"DESCRIPTION:"+escapeICS([e.time?"Starttid: "+e.time:"",e.audiences.join(", "),e.notes,e.url].filter(Boolean).join("\n")),"END:VEVENT")}}lines.push("END:VCALENDAR");return lines.join("\r\n")+"\r\n"}
+function downloadICS(events,deadline=false,whole=false){download("VBK-kalender.ics",buildICS(events,deadline,whole),"text/calendar;charset=utf-8")}
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(manual));return true}catch{return false}}
 function renderAdmin(){const box=$("adminlist");box.replaceChildren();for(let e of manual){let row=E("div",undefined,"actions");row.append(button("Rediger · "+e.title,()=>edit(e)),button("Slet",()=>{if(confirm("Slet det lokale arrangement?")){manual=manual.filter(x=>x.id!==e.id);persist();render()}}));box.append(row)}}
 function edit(e){editing=e.id;let f=$("form");for(let key of ["title","category","team","place","start","end","time","deadline","registrationStatus","registrationOpens","url","notes"])f.elements[key].value=key==="category"?categoryOf(e):e[key]||"";syncTeam();f.querySelectorAll("[name=audiences]").forEach(b=>b.checked=e.audiences.includes(b.value));$("submit").textContent="Gem ændringer";f.scrollIntoView({behavior:"smooth"})}
@@ -240,7 +252,7 @@ $("cancelEdit").onclick=()=>{editing=null;$("form").reset();syncTeam();$("submit
 $("exportManual").onclick=()=>download("VBK-lokale-arrangementer.json",JSON.stringify(manual,null,2),"application/json");
 function syncTeam(){let f=$("form"),isHold=f.elements.category.value==="Holdkamp";$("teamField").hidden=!isHold;f.elements.team.required=isHold}
 $("form").elements.category.addEventListener("change",syncTeam);syncTeam();
-for(let id of ["audience","age","category","showDemo"])$(id).addEventListener("change",()=>{if(id==="age"&&$("age").value)$("audience").value="Ungdom";if(id==="audience"&&$("audience").value&&$("audience").value!=="Ungdom")$("age").value="";selectedEvent="";render()});
+for(let id of ["audience","age","category","showDemo"])$(id).addEventListener("change",()=>{if(id==="age"){selectedDay="";if($("age").value)$("audience").value="Ungdom";}if(id==="audience"&&$("audience").value&&$("audience").value!=="Ungdom")$("age").value="";selectedEvent="";render()});
 $("reset").onclick=()=>{for(let id of ["audience","age","category"])$(id).value="";selectedDay="";selectedEvent="";$("showDemo").checked=true;render()};
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;selectedDay="";selectedEvent="";render()});
 $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);selectedDay="";selectedEvent="";render()};$("next").onclick=()=>{cursor.setMonth(cursor.getMonth()+1);selectedDay="";selectedEvent="";render()};$("today").onclick=()=>{cursor=dt(today);cursor.setDate(1);selectedDay="";selectedEvent="";render()};$("print").onclick=()=>window.print();$("exportCal").onclick=()=>downloadICS(visible(),view==="deadlines");
