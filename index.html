@@ -99,7 +99,7 @@ input,select,textarea,.button,.tabs button{border-radius:3px;border-color:#d6dbd
 </style></head>
 <body><main>
 <header class="hero"><h1>Klubkalender</h1><p>Stævner, holdkampe og klubarrangementer</p></header>
-<div class="preview"><strong>Testversion – ikke officiel kalender</strong><span>Udsnit af BadmintonPlayers sæsonplan fra 16. december 2026. Eksempler er mærket tydeligt; endnu ingen liveopdatering.</span></div>
+<div class="preview"><strong>Testversion – ikke officiel kalender</strong><span>Udsnit af BadmintonPlayers sæsonplan fra 16. december 2026. Eksempler er mærket tydeligt. VBK-deltagelse kontrolleres automatisk efter tilmeldingsfristen.</span></div>
 <div class="panel"><div class="filters"><label class="field">Målgruppe<select id="audience"><option value="">Alle målgrupper</option><option>Ungdom</option><option>Senior</option><option>Motionister</option><option>Alle i klubben</option></select></label><label class="field">U-række (alder)<select id="age"><option value="">Alle U-rækker</option><option>U9</option><option>U11</option><option>U13</option><option>U15</option><option>U17</option><option>U19</option></select></label><label class="field">Arrangementstype<select id="category"><option value="">Alle arrangementer</option><option value="Holdkamp">Holdkampe</option><option value="Stævne">Stævner</option><option value="Klubarrangement">Klubarrangementer</option></select></label><button class="button" id="reset">Nulstil filtre</button></div><label class="toggle"><input id="showDemo" type="checkbox" checked> Vis eksempelarrangementer (ikke officielle datoer)</label></div>
 <div class="bar"><div class="tabs" role="group" aria-label="Visning"><button data-view="month" class="active">Måned</button><button data-view="list">Liste</button><button data-view="deadlines">Tilmeldingsfrister</button></div><div class="nav"><button id="prev" class="button" aria-label="Forrige måned">‹</button><h2 id="monthLabel"></h2><button id="next" class="button" aria-label="Næste måned">›</button><button id="today" class="button">I dag</button></div></div>
 <div class="split"><section aria-label="Kalender"><div class="count" id="count" aria-live="polite"></div><div id="results"></div><div class="legend" id="legend"></div><section id="cards" class="cards" aria-label="Arrangementer under kalenderen"></section></section><aside class="aside"><h3>Næste tilmeldingsfrister</h3><div id="upcoming"></div></aside></div>
@@ -113,6 +113,27 @@ const $=id=>document.getElementById(id);
 const theme={"Ungdom":["#24683d","#e4f2e6"],"Senior":["#245c8d","#e7effb"],"Ungdom og senior":["#78518a","#f2e8f7"],"Motionister":["#93581f","#f9efdf"],"Alle i klubben":["#5a6c64","#edf1ee"],"Flere målgrupper":["#78518a","#f2e8f7"]};
 function audienceColor(e){const a=e.audiences||[];if(a.includes("Alle i klubben")||!a.length)return "Alle i klubben";if(a.includes("Ungdom")&&a.includes("Senior"))return "Ungdom og senior";if(a.length>1)return "Flere målgrupper";return a[0]}
 const base=JSON.parse($("data").textContent);
+let participation={"bp-17606":{"state":"present","deadline":"2026-12-10","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-18141":{"state":"present","deadline":"2026-12-10","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-17873":{"state":"present","deadline":"2026-12-10","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-17961":{"state":"present","deadline":"2026-12-24","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-17949":{"state":"none","deadline":"2026-12-24","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-17911":{"state":"none","deadline":"2026-12-24","checkedAt":"2026-12-25T07:50:15+00:00"},"bp-17723":{"state":"none","deadline":"2026-12-24","checkedAt":"2026-12-25T07:50:15+00:00"}};
+function isBPEvent(e){return !e.demo&&e.category==="Stævne"&&/^bp-\d+$/.test(e.id)}
+function participationState(e){const p=participation[e.id];return isBPEvent(e)&&p&&p.deadline===e.deadline&&["present","none"].includes(p.state)?p.state:"unknown"}
+function closedBPEvent(e){return isBPEvent(e)&&Boolean(e.deadline&&e.deadline<today)}
+function participationMatch(e){return !closedBPEvent(e)||participationState(e)!=="none"}
+function applyParticipation(data){
+  if(data.kind!=="vbk-calendar-participation-v1"||data.clubId!==1564||!data.events||typeof data.events!=="object")return false;
+  for(const e of base){
+    const p=data.events[e.id],old=participation[e.id];
+    if(!p||p.deadline!==e.deadline||!["present","none"].includes(p.state)||!Number.isFinite(Date.parse(p.checkedAt)))continue;
+    if(!old||old.deadline!==p.deadline||Date.parse(p.checkedAt)>=Date.parse(old.checkedAt))participation[e.id]=p;
+  }
+  return true;
+}
+async function refreshParticipation(){
+  try{
+    const response=await fetch("https://raw.githubusercontent.com/VejgaardBK/VBK-Kalender/main/data/participation.json",{cache:"no-store"});
+    if(!response.ok)return;
+    if(applyParticipation(await response.json()))render();
+  }catch{/* Preserve the last confirmed state; a failed check is not zero registrations. */}
+}
 const examples=[
 {id:"demo-hold",title:"Holdrunde",team:"U13 C – 6 spillere",category:"Holdkamp",audiences:["Ungdom"],start:"2027-01-16",end:"2027-01-16",place:"Eksempel",source:"Eksempel – ikke en bekræftet VBK-holdkamp",demo:true,notes:"Viser hvordan holdkampe kan fremgå af kalenderen."},
 {id:"demo-sen",title:"Holdrunde",team:"Senior – eksempelhold",category:"Holdkamp",audiences:["Senior"],start:"2027-01-16",end:"2027-01-16",place:"Eksempel",source:"Eksempel – ikke en bekræftet VBK-holdkamp",demo:true},
@@ -151,7 +172,7 @@ function registration(e){
   if(e.deadline||e.registrationUrl)return {key:"unknown",label:"Tilmeldingsstatus ikke bekræftet"};
   return null;
 }
-function match(e){let a=$("audience").value,c=$("category").value;return ageMatch(e)&&(!e.demo||$("showDemo").checked)&&(!a||e.audiences.includes(a)||e.audiences.includes("Alle i klubben"))&&(!c||categoryOf(e)===c)}
+function match(e){let a=$("audience").value,c=$("category").value;return participationMatch(e)&&ageMatch(e)&&(!e.demo||$("showDemo").checked)&&(!a||e.audiences.includes(a)||e.audiences.includes("Alle i klubben"))&&(!c||categoryOf(e)===c)}
 function all(){return [...base,...examples,...manual].filter(match).sort((a,b)=>eventStart(a).localeCompare(eventStart(b))||a.title.localeCompare(b.title,"da"))}
 function monthRange(){const y=cursor.getFullYear(),m=cursor.getMonth();return [iso(new Date(y,m,1)),iso(new Date(y,m+1,0))]}
 function overlap(e,a,b){if(!ageMatch(e))return false;return dateSpans(e).some(r=>r.start<=b&&r.end>=a)}
@@ -171,6 +192,7 @@ function card(e, date=eventStart(e)){
   if(ages.length)body.append(E("p",ages.join(" · "),"age-line"));
   const status=registration(e);
   if(status)body.append(E("span",status.label,"registration-status status-"+status.key));
+  if(closedBPEvent(e))body.append(E("p",participationState(e)==="present"?"VBK deltager":"VBK-deltagelse afventer bekræftelse","small"));
   if(status?.key==="pending"&&e.registrationOpens)body.append(E("p","Åbner: "+fmt(e.registrationOpens)));
   if(e.deadline)body.append(E("p",e.deadline<today?"Tilmeldingsfrist udløbet: "+fmt(e.deadline):"Tilmeldingsfrist: "+fmt(e.deadline),"deadline-line"));
   let actions=E("div",undefined,"card-actions"),url=validUrl(e.url);
@@ -256,5 +278,5 @@ for(let id of ["audience","age","category","showDemo"])$(id).addEventListener("c
 $("reset").onclick=()=>{for(let id of ["audience","age","category"])$(id).value="";selectedDay="";selectedEvent="";$("showDemo").checked=true;render()};
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;selectedDay="";selectedEvent="";render()});
 $("prev").onclick=()=>{cursor.setMonth(cursor.getMonth()-1);selectedDay="";selectedEvent="";render()};$("next").onclick=()=>{cursor.setMonth(cursor.getMonth()+1);selectedDay="";selectedEvent="";render()};$("today").onclick=()=>{cursor=dt(today);cursor.setDate(1);selectedDay="";selectedEvent="";render()};$("print").onclick=()=>window.print();$("exportCal").onclick=()=>downloadICS(visible(),view==="deadlines");
-for(let c of Object.keys(theme).filter(k=>k!=="Flere målgrupper")){let x=color(E("span"),c);x.append(E("i",undefined,"dot"),document.createTextNode(c==="Ungdom og senior"?"Ungdom og senior / flere målgrupper":c));$("legend").append(x)}render();
+for(let c of Object.keys(theme).filter(k=>k!=="Flere målgrupper")){let x=color(E("span"),c);x.append(E("i",undefined,"dot"),document.createTextNode(c==="Ungdom og senior"?"Ungdom og senior / flere målgrupper":c));$("legend").append(x)}render();refreshParticipation();
 </script></body></html>
