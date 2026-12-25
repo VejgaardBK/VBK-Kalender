@@ -1,0 +1,680 @@
+{
+  "kind": "vbk-billedportal-v1",
+  "clubId": 1564,
+  "complete": true,
+  "generatedAt": "2026-12-25T07:50:15+00:00",
+  "events": [
+    {
+      "id": "bp-match-508198",
+      "title": "Kredsserien Vest Pulje 2 · Vejgaard – Vejlby Risskov",
+      "date": "2026-09-05",
+      "endDate": "2026-09-05",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508202",
+      "title": "Kredsserien Vest Pulje 2 · Lindholm 2 – Vejgaard",
+      "date": "2026-09-19",
+      "endDate": "2026-09-19",
+      "location": "Løvvang­hallen 4-6",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-516682",
+      "title": "U9 - Begynder - Opstartsturnering - 20.sep Pulje 1 · Vejgaard 1 – Dronninglund 1",
+      "date": "2026-09-20",
+      "endDate": "2026-09-20",
+      "location": "Vejgaard Østre Skolehal 1-2",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-516683",
+      "title": "U13 - Begynder - Opstartsturnering - 20.sep Pulje 1 · Vejgaard 1 – Farsø 1",
+      "date": "2026-09-20",
+      "endDate": "2026-09-20",
+      "location": "Vejgaard Østre Skolehal 3-4",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508206",
+      "title": "Kredsserien Vest Pulje 2 · Svenstrup 2 – Vejgaard",
+      "date": "2026-10-03",
+      "endDate": "2026-10-03",
+      "location": "Svenstrup Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518286",
+      "title": "Serie D - Double Pulje 2 · Mou 2 – Vejgaard 4",
+      "date": "2026-10-03",
+      "endDate": "2026-10-03",
+      "location": "Mou Hallen 1-5",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522178",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 6 – Lindholm 11",
+      "date": "2026-10-03",
+      "endDate": "2026-10-03",
+      "location": "Vejgaard Østre Skolehal 1-2",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522179",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 5 – Bjergby-Mygdal 6",
+      "date": "2026-10-03",
+      "endDate": "2026-10-03",
+      "location": "Vejgaard Østre Skolehal 3-4",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518163",
+      "title": "Serie 2 Pulje 1 · Vejgaard 2 – Vester Hassing 1",
+      "date": "2026-10-10",
+      "endDate": "2026-10-10",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508213",
+      "title": "Kredsserien Vest Pulje 2 · Vejgaard – Hørning IF",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518289",
+      "title": "Serie D - Double Pulje 2 · Vejgaard 4 – Gug 6",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523747",
+      "title": "U11C-D - 4 spillere Pulje 1 · Gug 1 – Vejgaard 1",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Idrætscenter Jammerbugt",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523750",
+      "title": "U11C-D - 4 spillere Pulje 1 · Fjerritslev 1 – Vejgaard 1",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Idrætscenter Jammerbugt",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524231",
+      "title": "U13C - 4 spillere Pulje 1 · Brønderslev 1 – Vejgaard 1",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Badminton­hallen, Frederikshavn",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524233",
+      "title": "U13C - 4 spillere Pulje 1 · Hjørring 1 – Vejgaard 1",
+      "date": "2026-10-24",
+      "endDate": "2026-10-24",
+      "location": "Badminton­hallen, Frederikshavn",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524375",
+      "title": "U13D - 4 spillere Pulje 2 · Vejgaard 2 – Gandrup 1",
+      "date": "2026-10-25",
+      "endDate": "2026-10-25",
+      "location": "Svenstrup Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524376",
+      "title": "U13D - 4 spillere Pulje 2 · Lindholm 4 – Vejgaard 2",
+      "date": "2026-10-25",
+      "endDate": "2026-10-25",
+      "location": "Svenstrup Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518197",
+      "title": "Serie 3 Pulje 1 · Fjerritslev 1 – Vejgaard 3",
+      "date": "2026-10-26",
+      "endDate": "2026-10-26",
+      "location": "Idrætscenter Jammerbugt",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518190",
+      "title": "Serie 3 Pulje 1 · Thy/Mors Badminton 2 – Vejgaard 3",
+      "date": "2026-11-07",
+      "endDate": "2026-11-07",
+      "location": "Midtmors Sports- Og Fritidscenter",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508217",
+      "title": "Kredsserien Vest Pulje 2 · Vejgaard – Aarhus Akademisk",
+      "date": "2026-11-14",
+      "endDate": "2026-11-14",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518166",
+      "title": "Serie 2 Pulje 1 · Lindholm 3 – Vejgaard 2",
+      "date": "2026-11-14",
+      "endDate": "2026-11-14",
+      "location": "Løvvang­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518202",
+      "title": "Serie 3 Pulje 1 · Vejgaard 3 – Skalborg SK 2",
+      "date": "2026-11-14",
+      "endDate": "2026-11-14",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518291",
+      "title": "Serie D - Double Pulje 2 · Vejgaard 4 – Hadsund 5",
+      "date": "2026-11-14",
+      "endDate": "2026-11-14",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522180",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 5 – Vejgaard 6",
+      "date": "2026-11-14",
+      "endDate": "2026-11-14",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524234",
+      "title": "U13C - 4 spillere Pulje 1 · Frederikshavn 2 – Vejgaard 1",
+      "date": "2026-11-15",
+      "endDate": "2026-11-15",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524237",
+      "title": "U13C - 4 spillere Pulje 1 · Vejgaard 1 – Brønderslev 1",
+      "date": "2026-11-15",
+      "endDate": "2026-11-15",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524379",
+      "title": "U13D - 4 spillere Pulje 2 · Svenstrup 4 – Vejgaard 2",
+      "date": "2026-11-15",
+      "endDate": "2026-11-15",
+      "location": "Agri Nord Idrætscenter",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524380",
+      "title": "U13D - 4 spillere Pulje 2 · Skalborg SK 1 – Vejgaard 2",
+      "date": "2026-11-15",
+      "endDate": "2026-11-15",
+      "location": "Agri Nord Idrætscenter",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508218",
+      "title": "Kredsserien Vest Pulje 2 · Beder-Malling – Vejgaard",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Egelund Hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518170",
+      "title": "Serie 2 Pulje 1 · Vejgaard 2 – Brønderslev 2",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518207",
+      "title": "Serie 3 Pulje 1 · Vejgaard 3 – Rosendal 2",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518295",
+      "title": "Serie D - Double Pulje 2 · Vejgaard 4 – Rosendal 4",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522172",
+      "title": "VoksenFjer Pulje 1 · Aalborg Triton 10 – Vejgaard 5",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522182",
+      "title": "VoksenFjer Pulje 1 · Aalborg Triton 11 – Vejgaard 6",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523468",
+      "title": "U11C-D - 4 spillere Pulje 1 · Støvring 2 – Vejgaard 1",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Støvring­hallen 4-6",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523470",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Fjerritslev 1",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Støvring­hallen 1-3",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524239",
+      "title": "U13C - 4 spillere Pulje 1 · Vejgaard 1 – Hjørring 1",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Hedegårds­hallen 4-6",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524240",
+      "title": "U13C - 4 spillere Pulje 1 · Vejgaard 1 – Frederikshavn 2",
+      "date": "2026-12-05",
+      "endDate": "2026-12-05",
+      "location": "Hedegårds­hallen 1-3",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523986",
+      "title": "U13D - 4 spillere Pulje 2 · Vejgaard 2 – Vester Hassing 1",
+      "date": "2026-12-06",
+      "endDate": "2026-12-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523988",
+      "title": "U13D - 4 spillere Pulje 2 · Vejgaard 2 – Klarup Badminton 1",
+      "date": "2026-12-06",
+      "endDate": "2026-12-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-tournament-17727",
+      "title": "Stævne i Aalborg Triton",
+      "date": "2026-12-12",
+      "endDate": "2026-12-13",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-17811",
+      "title": "Stævne i Hadsund",
+      "date": "2026-12-12",
+      "endDate": "2026-12-12",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-17606",
+      "title": "Stævne i St. Restrup",
+      "date": "2026-12-27",
+      "endDate": "2026-12-27",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-17873",
+      "title": "Stævne i Svenstrup",
+      "date": "2026-12-28",
+      "endDate": "2026-12-29",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-18141",
+      "title": "Stævne i St. Restrup",
+      "date": "2026-12-28",
+      "endDate": "2026-12-29",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-17961",
+      "title": "Stævne i Gug",
+      "date": "2027-01-09",
+      "endDate": "2027-01-09",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-match-508222",
+      "title": "Kredsserien Vest Pulje 2 · Vejlby IK – Vejgaard",
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "location": "Vejlby Risskov Centeret",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518213",
+      "title": "Serie 3 Pulje 1 · Skallerup/Vennebj. 1 – Vejgaard 3",
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "location": "Skallerup Hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518302",
+      "title": "Serie D - Double Pulje 2 · Støvring 2 – Vejgaard 4",
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "location": "Støvring­hallen 2-3",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523990",
+      "title": "U13D - 4 spillere Pulje 2 · Vester Hassing 1 – Vejgaard 2",
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "location": "Vester Hassing Hallen 1-4",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523991",
+      "title": "U13D - 4 spillere Pulje 2 · Vejgaard 2 – Lindholm 4",
+      "date": "2027-01-16",
+      "endDate": "2027-01-16",
+      "location": "Vester Hassing Hallen 1-4",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523472",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Støvring 2",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "location": "Byplan­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523473",
+      "title": "U11C-D - 4 spillere Pulje 1 · Aalborg Triton 2 – Vejgaard 1",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "location": "Byplan­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524264",
+      "title": "U13C - 4 spillere U13C - Slutspil - 5-9 · Aalborg Triton 3 – Vejgaard 1",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524265",
+      "title": "U13C - 4 spillere U13C - Slutspil - 5-9 · Vejgaard 1 – Gistrup LKB 1",
+      "date": "2027-01-17",
+      "endDate": "2027-01-17",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-tournament-17715",
+      "title": "Stævne i Brønderslev",
+      "date": "2027-01-23",
+      "endDate": "2027-01-23",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-match-517280",
+      "title": "Serie 3 Pulje 1 · Vejgaard 3 – Jerslev-Sterup 2",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518173",
+      "title": "Serie 2 Pulje 1 · Vejgaard 2 – Bjergby-Mygdal 2",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518305",
+      "title": "Serie D - Double Pulje 2 · Vejgaard 4 – Svenstrup 6",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522175",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 5 – Lindholm 11",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522185",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 6 – Aalborg Triton 10",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524001",
+      "title": "U13D - 4 spillere Pulje 2 · Skalborg SK 1 – Vejgaard 2",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Klarup­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524003",
+      "title": "U13D - 4 spillere Pulje 2 · Klarup Badminton 1 – Vejgaard 2",
+      "date": "2027-02-06",
+      "endDate": "2027-02-06",
+      "location": "Klarup­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523755",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Aalborg Triton 2",
+      "date": "2027-02-07",
+      "endDate": "2027-02-07",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523758",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Gug 1",
+      "date": "2027-02-07",
+      "endDate": "2027-02-07",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-517286",
+      "title": "Serie 3 Pulje 1 · Aalborg Triton 5 – Vejgaard 3",
+      "date": "2027-02-13",
+      "endDate": "2027-02-13",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518310",
+      "title": "Serie D - Double Pulje 2 · Aalborg Triton 9 – Vejgaard 4",
+      "date": "2027-02-13",
+      "endDate": "2027-02-13",
+      "location": "Vester Mariendal Skole",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508314",
+      "title": "Kredsserien Vest - slutspilstider Pulje 2 og pulje 4 · Vejgaard – Ukendt modstander 2",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518216",
+      "title": "Serie 3 Pulje 1 · Svenstrup 4 – Vejgaard 3",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Svenstrup Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518314",
+      "title": "Serie D - Double Pulje 2 · Mou 1 – Vejgaard 4",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Mou Hallen 1-5",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522176",
+      "title": "VoksenFjer Pulje 1 · Aalborg Triton 11 – Vejgaard 5",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Vester Mariendal Skole 5-6",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-522186",
+      "title": "VoksenFjer Pulje 1 · Vejgaard 6 – Bjergby-Mygdal 6",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523761",
+      "title": "U11C-D - 4 spillere Pulje 1 · Aalborg Triton 2 – Vejgaard 1",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Idrætscenter Jammerbugt",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523763",
+      "title": "U11C-D - 4 spillere Pulje 1 · Fjerritslev 1 – Vejgaard 1",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Idrætscenter Jammerbugt",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524007",
+      "title": "U13D - 4 spillere Pulje 2 · Gandrup 1 – Vejgaard 2",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Gandrup­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524009",
+      "title": "U13D - 4 spillere Pulje 2 · Vejgaard 2 – Svenstrup 4",
+      "date": "2027-03-06",
+      "endDate": "2027-03-06",
+      "location": "Gandrup­hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524270",
+      "title": "U13C - 4 spillere U13C - Slutspil - 5-9 · Vejgaard 1 – Brønderslev 1",
+      "date": "2027-03-07",
+      "endDate": "2027-03-07",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-524272",
+      "title": "U13C - 4 spillere U13C - Slutspil - 5-9 · Vejgaard 1 – Svenstrup 3",
+      "date": "2027-03-07",
+      "endDate": "2027-03-07",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-518175",
+      "title": "Serie 2 Pulje 1 · Hjørring 5 – Vejgaard 2",
+      "date": "2027-03-12",
+      "endDate": "2027-03-12",
+      "location": "Hjørring Badmintonhal 1-3",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-517296",
+      "title": "Serie 3 Pulje 1 · Vejgaard 3 – Bælum-Solbjerg 1",
+      "date": "2027-03-20",
+      "endDate": "2027-03-20",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-521929",
+      "title": "Serie D - Double Pulje 2 · Vejgaard 4 – Dall-Ferslev 2",
+      "date": "2027-03-20",
+      "endDate": "2027-03-20",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523767",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Støvring 2",
+      "date": "2027-03-21",
+      "endDate": "2027-03-21",
+      "location": "Gug Hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-523768",
+      "title": "U11C-D - 4 spillere Pulje 1 · Vejgaard 1 – Gug 1",
+      "date": "2027-03-21",
+      "endDate": "2027-03-21",
+      "location": "Gug Hallen",
+      "category": "Holdkamp"
+    },
+    {
+      "id": "bp-match-508330",
+      "title": "Kredsserien Vest - slutspilstider Pulje 2 og pulje 4 · Vejgaard – Ukendt modstander 2",
+      "date": "2027-04-10",
+      "endDate": "2027-04-10",
+      "location": "Vejgaard Østre Skolehal",
+      "category": "Holdkamp"
+    }
+  ]
+}
