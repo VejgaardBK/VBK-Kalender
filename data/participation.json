@@ -1,0 +1,41 @@
+{
+  "kind": "vbk-calendar-participation-v1",
+  "clubId": 1564,
+  "events": {
+    "bp-17606": {
+      "state": "present",
+      "deadline": "2026-12-10",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-18141": {
+      "state": "present",
+      "deadline": "2026-12-10",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-17873": {
+      "state": "present",
+      "deadline": "2026-12-10",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-17961": {
+      "state": "present",
+      "deadline": "2026-12-24",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-17949": {
+      "state": "none",
+      "deadline": "2026-12-24",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-17911": {
+      "state": "none",
+      "deadline": "2026-12-24",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    },
+    "bp-17723": {
+      "state": "none",
+      "deadline": "2026-12-24",
+      "checkedAt": "2026-12-25T07:50:15+00:00"
+    }
+  }
+}
