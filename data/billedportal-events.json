@@ -2,8 +2,8 @@
   "kind": "vbk-billedportal-v1",
   "clubId": 1564,
   "complete": true,
-  "generatedAt": "2026-12-27T05:48:42+00:00",
-  "tournamentFrom": "2026-12-13",
+  "generatedAt": "2026-12-28T06:01:09+00:00",
+  "tournamentFrom": "2026-12-14",
   "tournamentTo": "2027-06-30",
   "events": [
     {
@@ -325,14 +325,6 @@
       "endDate": "2026-12-06",
       "location": "Vejgaard Østre Skolehal",
       "category": "Holdkamp"
-    },
-    {
-      "id": "bp-tournament-17727",
-      "title": "Stævne i Aalborg Triton",
-      "date": "2026-12-12",
-      "endDate": "2026-12-13",
-      "location": "",
-      "category": "Stævne"
     },
     {
       "id": "bp-tournament-17606",
