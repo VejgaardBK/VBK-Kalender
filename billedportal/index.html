@@ -36,7 +36,64 @@ function showDetail(){const e=events.find(e=>e.id===$('eventSelect').value),box=
 async function loadEvents(){$('retryEvents').hidden=true;$('send').disabled=true;msg('uploadStatus','Henter arrangementer …');try{const r=await call('getPublicEvents');events=r.events;renderEvents();msg('uploadStatus',r.syncOk?'':'Automatisk arrangementsfeed kan ikke hentes lige nu. Manuelt oprettede arrangementer vises stadig.',!r.syncOk);$('send').disabled=false;}catch(e){msg('uploadStatus',e.message,true);$('retryEvents').hidden=false;}}
 $('retryEvents').onclick=loadEvents;
 function makeJpeg(file){return new Promise((resolve,reject)=>{if(file.size>35*1024*1024)return reject(Error('Filen er for stor til at behandle: '+file.name));const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const scale=Math.min(1,2400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);let out=c.toDataURL('image/jpeg',.88).split(',')[1];if(out.length>8*1024*1024)out=c.toDataURL('image/jpeg',.72).split(',')[1];resolve(out);}catch(e){reject(Error('Kunne ikke behandle '+file.name));}finally{URL.revokeObjectURL(url);}};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Kan ikke læse '+file.name+'. Prøv JPG eller PNG.'));};im.src=url;});}
-$('uploadForm').onsubmit=async ev=>{ev.preventDefault();const files=Array.from($('files').files),id=$('eventSelect').value;if(!id||!files.length||!$('consent').checked){msg('uploadStatus','Vælg arrangement, billeder og bekræft vilkår.',true);return;}if(files.length>10){msg('uploadStatus','Vælg højst 10 billeder ad gangen.',true);return;}$('send').disabled=true;$('progress').hidden=false;$('progress').max=files.length;$('progress').value=0;let sent=0,failed=[];for(const f of files){try{msg('uploadStatus','Indsender '+(sent+failed.length+1)+' af '+files.length+' …');const data=await makeJpeg(f);await call('uploadPhoto',{eventId:id,data,name:f.name,credit:$('credit').value,comment:$('comment').value,consent:true,website:$('website').value});sent++;}catch(e){failed.push(f.name+': '+e.message);}$('progress').value=sent+failed.length;}msg('uploadStatus',sent+' af '+files.length+' billeder er indsendt.'+(failed.length?'\nFejl:\n'+failed.join('\n'):' Tak for hjælpen!'),failed.length>0);$('send').disabled=false;if(!failed.length){$('files').value='';$('comment').value='';$('consent').checked=false;}};
+let pendingUpload=null,uploadRunning=false;
+const MAX_GROUP_CHARS=8.5*1024*1024,MAX_GROUP_FILES=3,MAX_PHOTO_CHARS=8*1024*1024;
+function uploadKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
+function setUploadBusy(busy){
+ uploadRunning=busy;
+ ['send','files','eventSelect','credit','comment','consent','search','filter','older','retryEvents'].forEach(id=>$(id).disabled=busy);
+}
+$('files').addEventListener('change',()=>{if(!uploadRunning){pendingUpload=null;$('progress').hidden=true;$('send').textContent='Indsend billeder';msg('uploadStatus','');}});
+$('uploadForm').onsubmit=async ev=>{
+ ev.preventDefault();if(uploadRunning)return;
+ const files=Array.from($('files').files),id=$('eventSelect').value;
+ if(!id||!files.length||!$('consent').checked){msg('uploadStatus','Vælg arrangement, billeder og bekræft vilkår.',true);return;}
+ if(files.length>10){msg('uploadStatus','Vælg højst 10 billeder ad gangen.',true);return;}
+ if(!pendingUpload||pendingUpload.eventId!==id){
+  pendingUpload={eventId:id,items:files.map(file=>({file,key:uploadKey(),done:false,error:''}))};
+ }
+ const upload=pendingUpload,total=upload.items.length,metadata={eventId:id,credit:$('credit').value,comment:$('comment').value,consent:true,website:$('website').value};
+ const saved=()=>upload.items.filter(x=>x.done).length;
+ $('progress').hidden=false;$('progress').max=total;$('progress').value=saved();setUploadBusy(true);
+ let group=[],size=0;
+ const sendGroup=async()=>{
+  if(!group.length)return;
+  const batch=group;group=[];size=0;
+  msg('uploadStatus',saved()+' af '+total+' billeder gemt. Sender '+batch.length+' '+(batch.length===1?'billede':'billeder')+' …');
+  try{
+   const r=await call('uploadPhotos',{...metadata,photos:batch.map(x=>({key:x.item.key,name:x.item.file.name,data:x.data}))});
+   if(!r||!Array.isArray(r.results)||r.results.length!==batch.length)throw Error('Indsendelsen kunne ikke bekræftes.');
+   batch.forEach((v,i)=>{const answer=r.results[i];v.item.done=answer?.ok===true;v.item.error=v.item.done?'':(answer?.error||'Billedet kunne ikke gemmes.');});
+  }catch(e){batch.forEach(v=>{v.item.error='Indsendelsen kunne ikke bekræftes. Prøv igen.';});}
+  $('progress').value=saved();
+ };
+ try{
+  for(const item of upload.items){
+   if(item.done)continue;item.error='';
+   try{
+    msg('uploadStatus',saved()+' af '+total+' billeder gemt. Klargør '+item.file.name+' …');
+    const data=await makeJpeg(item.file);
+    if(data.length>MAX_PHOTO_CHARS)throw Error('Billedet er for stort. Vælg et mindre billede.');
+    // Respect both the count and the request-size limit. Preserve individual image quality.
+    if(group.length&&(group.length>=MAX_GROUP_FILES||size+data.length>MAX_GROUP_CHARS))await sendGroup();
+    group.push({item,data});size+=data.length;
+    if(group.length>=MAX_GROUP_FILES)await sendGroup();
+   }catch(e){item.error=e.message||'Kunne ikke behandle billedet.';}
+  }
+  await sendGroup();
+ }finally{
+  setUploadBusy(false);
+  const count=saved(),failed=upload.items.filter(x=>!x.done);
+  $('progress').value=count;
+  if(!failed.length){
+   msg('uploadStatus',count+' af '+total+' billeder er indsendt. Tak for hjælpen!');
+   $('files').value='';$('comment').value='';$('consent').checked=false;pendingUpload=null;$('send').textContent='Indsend billeder';
+  }else{
+   msg('uploadStatus',count+' af '+total+' billeder er indsendt.\n'+failed.map(x=>x.file.name+': '+(x.error||'Ikke indsendt')).join('\n')+'\nTryk på Prøv igen for at sende de resterende. Allerede bekræftede billeder sendes ikke igen.',true);
+   $('send').textContent='Prøv igen ('+failed.length+' '+(failed.length===1?'billede':'billeder')+')';
+  }
+ }
+};
 $('emailForm').onsubmit=async e=>{e.preventDefault();$('request').disabled=true;try{await call('requestCode',$('email').value);$('codeForm').hidden=false;msg('loginStatus','Hvis mailadressen er godkendt, modtager du en kode. Tjek også spam.');$('code').focus();}catch(e){msg('loginStatus','Kunne ikke sende kode. Prøv senere.',true);}finally{$('request').disabled=false;}};
 $('codeForm').onsubmit=async e=>{e.preventDefault();$('verify').disabled=true;try{const r=await call('verifyCode',$('email').value,$('code').value);token=r.token;$('code').value='';$('signedIn').textContent=r.email;$('loginPanel').hidden=true;$('adminPanel').hidden=false;page=0;await Promise.all([loadPhotos(),loadAdminEvents()]);}catch(e){msg('loginStatus',e.message,true);}finally{$('verify').disabled=false;}};
 $('logout').onclick=async()=>{const old=token;token='';$('adminPanel').hidden=true;$('loginPanel').hidden=false;$('codeForm').hidden=true;$('photoGrid').replaceChildren();$('eventAdminList').replaceChildren();$('hiddenEvents').replaceChildren();closePreview();msg('loginStatus','Du er logget ud.');try{if(old)await call('logout',old);}catch(e){}};
