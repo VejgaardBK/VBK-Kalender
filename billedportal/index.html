@@ -37,7 +37,7 @@ async function loadEvents(){$('retryEvents').hidden=true;$('send').disabled=true
 $('retryEvents').onclick=loadEvents;
 function makeJpeg(file){return new Promise((resolve,reject)=>{if(file.size>35*1024*1024)return reject(Error('Filen er for stor til at behandle: '+file.name));const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const scale=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);let out=c.toDataURL('image/jpeg',.88).split(',')[1];if(out.length>8*1024*1024)out=c.toDataURL('image/jpeg',.72).split(',')[1];resolve(out);}catch(e){reject(Error('Kunne ikke behandle '+file.name));}finally{URL.revokeObjectURL(url);}};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Kan ikke læse '+file.name+'. Prøv JPG eller PNG.'));};im.src=url;});}
 let pendingUpload=null,uploadRunning=false;
-const MAX_GROUP_CHARS=8.5*1024*1024,MAX_GROUP_FILES=3,MAX_PHOTO_CHARS=8*1024*1024,MAX_PARALLEL_GROUPS=3;
+const MAX_GROUP_CHARS=8.5*1024*1024,MAX_GROUP_FILES=5,MAX_PHOTO_CHARS=8*1024*1024,MAX_PARALLEL_GROUPS=2;
 function uploadKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
 function setUploadBusy(busy){
  uploadRunning=busy;
@@ -57,15 +57,16 @@ $('uploadForm').onsubmit=async ev=>{
  $('progress').hidden=false;$('progress').max=total;$('progress').value=saved();setUploadBusy(true);
  let group=[],size=0,preparing='',startedAt=Date.now();
  const inflight=new Set();
- let prepareMs=0,requestMs=0,requestSince=0,activeRequests=0,peakRequests=0;
+ let prepareMs=0,requestMs=0,requestSince=0,activeRequests=0,peakRequests=0,requestCount=0;
  const timingEnabled=new URLSearchParams(location.search).get('maaling')==='1';
- const timingText=()=>timingEnabled?'\nKlargøring: '+(prepareMs/1000).toFixed(1)+' sek. · Overførsel og lagring: '+(requestMs/1000).toFixed(1)+' sek. · Maks. '+peakRequests+' samtidige grupper. Tiderne kan overlappe.':'';
+ const timingText=()=>timingEnabled?'\nKlargøring: '+(prepareMs/1000).toFixed(1)+' sek. · Overførsel og lagring: '+(requestMs/1000).toFixed(1)+' sek. · '+requestCount+' grupper (maks. '+peakRequests+' samtidige). Tiderne kan overlappe.':'';
  const updateStatus=()=>{
   const counts=saved()+' af '+total+' billeder gemt.';
   const sending=inflight.size?' '+inflight.size+' '+(inflight.size===1?'gruppe':'grupper')+' under overførsel.':'';
   msg('uploadStatus',counts+sending+(preparing?' Klargør '+preparing+' …':''));
  };
  const sendBatch=async batch=>{
+  requestCount++;
   if(activeRequests++===0)requestSince=performance.now();
   peakRequests=Math.max(peakRequests,activeRequests);
   try{
@@ -78,7 +79,7 @@ $('uploadForm').onsubmit=async ev=>{
  };
  const queueGroup=async()=>{
   if(!group.length)return;
-  // At most three requests in flight, plus preparation of the next batch. Keep image quality and request limits unchanged.
+  // Larger groups reduce server lock acquisitions. At most two requests in flight; keep image quality and byte limits unchanged.
   while(inflight.size>=MAX_PARALLEL_GROUPS)await Promise.race(inflight);
   const batch=group;group=[];size=0;
   let task;task=sendBatch(batch).finally(()=>{inflight.delete(task);updateStatus();});inflight.add(task);updateStatus();
