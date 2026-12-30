@@ -6,15 +6,16 @@
 /* Private archive browser */
 .archive-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.archive-tools .field{flex:1;min-width:170px;margin:0}.archive-tools .row{align-self:end}.archive-tools button{white-space:nowrap}.archive-path{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0 8px}.archive-path h3{margin:0;flex:1;min-width:160px;font-size:19px;color:var(--dark);overflow-wrap:anywhere}.archive-path .small{width:100%}.folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin:12px 0}.folder-card{display:flex;gap:14px;align-items:center;text-align:left;background:#f8fbf8;border:1px solid #d6e5d9;border-radius:8px;padding:17px 14px;min-height:91px;min-width:0;color:var(--ink)}.folder-card:hover{background:#edf5ee;border-color:#82b791}.folder-icon{width:47px;height:36px;border-radius:4px 5px 5px 5px;background:#d8b15a;border:1px solid #c4983c;position:relative;flex:none;margin-top:8px}.folder-icon:before{content:'';position:absolute;top:-8px;left:-1px;width:22px;height:9px;border-radius:4px 4px 0 0;background:#d8b15a;border:1px solid #c4983c;border-bottom:0}.folder-icon:after{content:'';position:absolute;top:7px;left:-1px;right:-1px;bottom:-1px;border-radius:3px 4px 5px 5px;background:#edce82;border:1px solid #cba14d}.folder-info{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.folder-info strong{font-size:15px;overflow-wrap:anywhere;color:var(--ink)}.folder-chevron{font-size:25px;font-weight:400;color:#699678}.gallery-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.gallery-tools .small{margin-left:auto}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:12px 0}.gallery-card{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white;display:flex;flex-direction:column}.gallery-card.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.gallery-thumb{display:grid;place-items:center;aspect-ratio:4/3;width:100%;margin:0;padding:0;background:#edf2ed;color:var(--muted);border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;position:relative;cursor:zoom-in}.gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.gallery-thumb span{font-size:12px;font-weight:400;padding:10px;text-align:center}.gallery-body{padding:9px;min-width:0;display:grid;gap:7px}.gallery-name{font-weight:600;font-size:14px;overflow-wrap:anywhere;line-height:1.3}.gallery-meta{font-size:12px;line-height:1.2;color:var(--muted)}.gallery-select{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;cursor:pointer;margin:0}.gallery-select input{margin:0 4px 0 0;accent-color:var(--green)}.gallery-body select{padding:6px 7px;font-size:13px}.gallery-actions{display:flex;gap:5px;flex-wrap:wrap}.gallery-actions button{padding:7px 8px;font-size:13px;flex:1;min-width:0}.gallery-body details{margin:0;font-size:12px;overflow-wrap:anywhere}.gallery-body details summary{font-weight:500}.gallery-body details p{margin:5px 0}.gallery-empty{grid-column:1/-1}.archive-loading{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted)}@media(max-width:600px){.folder-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery-body{padding:8px;gap:6px}.gallery-name{font-size:13px}.gallery-actions button{font-size:12px;padding:7px 4px}.gallery-tools .small{width:100%;margin-left:0}.archive-path h3{font-size:17px}.archive-tools .field{min-width:130px}.gallery-tools button{padding:8px 10px;font-size:13px}}
 .folder-remarks{border:1px solid #d6e5d9;border-left:4px solid var(--green);border-radius:5px;background:#f4f8f4;padding:12px 14px;margin:12px 0}.folder-remarks h3{color:var(--dark);margin:0 0 7px;font-size:16px}.folder-remark{padding:9px 0;border-top:1px solid #d6e5d9}.folder-remark:first-of-type{border-top:0;padding-top:0}.folder-remark:last-child{padding-bottom:0}.folder-remark p{color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 3px}.folder-remarks .small{margin:3px 0}
+#previewVideo{display:block;width:min(78vw,780px);max-width:100%;max-height:65vh;background:#111;margin:auto}.gallery-thumb.is-video:after{content:'▶ Afspil';position:absolute;bottom:5px;left:5px;background:#000b;color:#fff;padding:3px 7px;border-radius:4px;font-size:12px}.gallery-thumb.is-video span{padding-bottom:30px}
 </style></head><body><main>
 <header><div><h1>VBK Billedportal</h1><p>Vejgaard Badminton Klub</p></div><div class="badge" aria-label="VBK">VBK</div></header>
-<nav class="tabs" aria-label="Visning"><button id="tabUpload" class="active" type="button">Indsend billeder</button><button id="tabAdmin" type="button">Administration</button></nav>
-<section id="uploadView"><div class="panel"><h2>Del dine billeder fra klubben</h2><p>Vælg arrangementet, og upload de billeder, du gerne vil sende til VBK. Kun klubbens administratorer kan se billederne.</p>
-<form id="uploadForm"><label class="field">Find arrangement<input id="search" type="search" placeholder="Søg på arrangement, dato eller sted"></label><label class="field">Kategori<select id="filter"><option value="">Alle kategorier</option><option>Holdkamp</option><option>Stævne</option><option>Klubarrangement</option><option>Socialt</option><option>Træningslejr</option><option>Andet</option></select></label><label class="check"><input type="checkbox" id="older"> Vis også ældre arrangementer</label><label class="field">Arrangement *<select required id="eventSelect"><option value="">Henter arrangementer …</option></select></label><div id="detail" class="eventdetail" hidden></div><label class="field">Billeder (op til 10 ad gangen) *<input id="files" type="file" multiple accept="image/*" required><span class="small">Tilpasses til maks. 1.800 pixels på længste led. Maks. 6 MB pr. færdigt billede.</span></label><label class="field">Fotograf / navn (valgfrit)<input id="credit" maxlength="120" placeholder="Navn, hvis du ønsker kreditering"></label><label class="field">Kommentar (valgfrit)<textarea id="comment" maxlength="500" placeholder="F.eks. hvad der foregår på billederne"></textarea></label><div class="hp" aria-hidden="true"><label>Lad feltet være tomt<input id="website" tabindex="-1" autocomplete="off"></label></div><label class="check"><input type="checkbox" id="consent" required> Jeg har ret til at dele billederne med VBK, og jeg er indforstået med, at klubben kan bruge dem i sin kommunikation. Jeg har taget hensyn til de personer, der optræder på billederne.</label><div class="row"><button id="send" class="primary" type="submit">Indsend billeder</button><button id="retryEvents" type="button" hidden>Hent arrangementer igen</button></div><progress id="progress" value="0" max="10" hidden></progress><div id="uploadStatus" class="status" role="status" aria-live="polite"></div></form></div></section>
+<nav class="tabs" aria-label="Visning"><button id="tabUpload" class="active" type="button">Indsend billeder og video</button><button id="tabAdmin" type="button">Administration</button></nav>
+<section id="uploadView"><div class="panel"><h2>Del dine billeder og videoer fra klubben</h2><p>Vælg arrangementet, og indsend de billeder og videoer, du gerne vil dele med VBK. Kun klubbens administratorer kan se filerne.</p>
+<form id="uploadForm"><label class="field">Find arrangement<input id="search" type="search" placeholder="Søg på arrangement, dato eller sted"></label><label class="field">Kategori<select id="filter"><option value="">Alle kategorier</option><option>Holdkamp</option><option>Stævne</option><option>Klubarrangement</option><option>Socialt</option><option>Træningslejr</option><option>Andet</option></select></label><label class="check"><input type="checkbox" id="older"> Vis også ældre arrangementer</label><label class="field">Arrangement *<select required id="eventSelect"><option value="">Henter arrangementer …</option></select></label><div id="detail" class="eventdetail" hidden></div><label class="field">Billeder og videoer (op til 10 filer ad gangen) *<input id="files" type="file" multiple accept="image/*,video/mp4,video/quicktime,.mp4,.mov" required><span class="small">Billeder: Tilpasses til maks. 1.800 pixels på længste led, højst 6 MB pr. færdigt billede. Video: MP4 eller MOV, højst 20 MB pr. fil.</span></label><label class="field">Fotograf / navn (valgfrit)<input id="credit" maxlength="120" placeholder="Navn, hvis du ønsker kreditering"></label><label class="field">Kommentar (valgfrit)<textarea id="comment" maxlength="500" placeholder="F.eks. hvad der foregår på billederne eller videoerne"></textarea></label><div class="hp" aria-hidden="true"><label>Lad feltet være tomt<input id="website" tabindex="-1" autocomplete="off"></label></div><label class="check"><input type="checkbox" id="consent" required> Jeg har ret til at dele billederne og videoerne med VBK, og jeg er indforstået med, at klubben kan bruge dem i sin kommunikation. Jeg har taget hensyn til de personer, der optræder på dem.</label><div class="row"><button id="send" class="primary" type="submit">Indsend billeder og videoer</button><button id="retryEvents" type="button" hidden>Hent arrangementer igen</button></div><progress id="progress" value="0" max="10" hidden></progress><div id="uploadStatus" class="status" role="status" aria-live="polite"></div></form></div></section>
 <section id="adminView" hidden><div class="panel" id="loginPanel"><h2>Administratorlogin</h2><p>Indtast din godkendte mailadresse. Du får en engangskode på mail. Du behøver ikke en ChatGPT- eller Google-konto.</p><form id="emailForm"><label class="field">Mailadresse<input id="email" type="email" autocomplete="email" required></label><label class="check"><input type="checkbox" id="rememberEmail"> Husk min mailadresse på denne enhed</label><button id="request" type="submit" class="primary">Send engangskode</button></form><form id="codeForm" hidden><label class="field">8-cifret engangskode<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required></label><button class="primary" id="verify" type="submit">Log ind</button></form><div class="status" id="loginStatus" role="status"></div></div>
 <div id="adminPanel" hidden><div class="row"><div style="flex:1"><h2>Billedarkiv</h2><span class="small" id="signedIn"></span></div><button id="logout" type="button">Log ud</button></div><div class="panel tint"><div class="archive-tools"><label class="field" id="folderSearchField">Find mappe<input id="folderSearch" type="search" placeholder="Søg på arrangement eller dato"></label><label class="field">Status<select id="photoStatus"><option value="">Alle</option><option>Ny</option><option>Udvalgt</option><option>Brugt</option></select></label><div class="row"><button type="button" id="refreshPhotos">Opdater billedarkiv</button><span class="small" id="photoCount"></span></div></div></div><div id="adminStatus" class="status" role="status"></div><div class="archive-path" id="archivePath" hidden><button type="button" id="allFolders">‹ Alle mapper</button><h3 id="folderHeading"></h3></div><section id="folderRemarks" class="folder-remarks" aria-label="Bemærkninger" hidden></section><div class="gallery-tools" id="galleryTools" hidden><button type="button" id="selectPage">Vælg alle på siden</button><button type="button" class="primary" id="downloadSelected" disabled>Hent valgte</button><span class="small" id="selectionCount">Ingen valgt</span></div><div id="photoGrid" class="folder-grid" aria-live="polite"></div><div class="row" id="pagination" hidden><button type="button" id="prev">Forrige</button><span id="pageInfo" class="small"></span><button type="button" id="next">Næste</button></div>
-<div class="panel"><h2>Arrangementer</h2><div class="row"><button id="refreshEvents" type="button">Synkroniser arrangementer</button><span id="syncState" class="small"></span></div><details><summary>Opret et arrangement manuelt</summary><form id="eventForm" class="grid"><label class="field full">Titel<input required id="eventTitle" maxlength="200"></label><label class="field">Kategori<select id="eventCat"><option>Klubarrangement</option><option>Holdkamp</option><option>Stævne</option><option>Socialt</option><option>Træningslejr</option><option>Andet</option></select></label><label class="field">Sted<input id="location" maxlength="170"></label><label class="field">Startdato<input type="date" id="date" required></label><label class="field">Slutdato (valgfrit)<input type="date" id="endDate"></label><div class="full"><button class="primary" type="submit">Opret arrangement</button></div></form></details><details><summary>Vis og administrer arrangementer</summary><div id="eventAdminList"></div></details><details><summary>Skjulte arrangementer</summary><div id="hiddenEvents"></div></details></div></div></section><footer>VBK Billedportal · Billeder opbevares privat på klubbens Google Drive. Kontakt formand@vejgaardbadminton.dk ved spørgsmål om billeder.</footer></main>
-<dialog id="preview"><div class="row" style="justify-content:space-between"><h3 id="previewName">Billede</h3><button id="closePreview" type="button">Luk</button></div><img id="previewImg" alt="Forhåndsvisning af klubfoto"><div class="row" style="margin-top:14px"><button type="button" id="download" class="primary">Hent billede</button></div></dialog>
+<div class="panel"><h2>Arrangementer</h2><div class="row"><button id="refreshEvents" type="button">Synkroniser arrangementer</button><span id="syncState" class="small"></span></div><details><summary>Opret et arrangement manuelt</summary><form id="eventForm" class="grid"><label class="field full">Titel<input required id="eventTitle" maxlength="200"></label><label class="field">Kategori<select id="eventCat"><option>Klubarrangement</option><option>Holdkamp</option><option>Stævne</option><option>Socialt</option><option>Træningslejr</option><option>Andet</option></select></label><label class="field">Sted<input id="location" maxlength="170"></label><label class="field">Startdato<input type="date" id="date" required></label><label class="field">Slutdato (valgfrit)<input type="date" id="endDate"></label><div class="full"><button class="primary" type="submit">Opret arrangement</button></div></form></details><details><summary>Vis og administrer arrangementer</summary><div id="eventAdminList"></div></details><details><summary>Skjulte arrangementer</summary><div id="hiddenEvents"></div></details></div></div></section><footer>VBK Billedportal · Billeder og videoer opbevares privat på klubbens Google Drive. Kontakt formand@vejgaardbadminton.dk ved spørgsmål om billeder.</footer></main>
+<dialog id="preview"><div class="row" style="justify-content:space-between"><h3 id="previewName">Billede</h3><button id="closePreview" type="button">Luk</button></div><img id="previewImg" alt="Forhåndsvisning af klubfoto"><video id="previewVideo" controls playsinline preload="metadata" hidden></video><p id="videoError" class="small" hidden>Videoen kan ikke afspilles i denne browser. Hent filen for at se den i en videoafspiller.</p><div class="row" style="margin-top:14px"><button type="button" id="download" class="primary">Hent fil</button></div></dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -41,6 +42,17 @@ function showDetail(){const e=events.find(e=>e.id===$('eventSelect').value),box=
 async function loadEvents(){$('retryEvents').hidden=true;$('send').disabled=true;msg('uploadStatus','Henter arrangementer …');try{const r=await call('getPublicEvents');events=r.events;renderEvents();msg('uploadStatus',r.syncOk?'':'Automatisk arrangementsfeed kan ikke hentes lige nu. Manuelt oprettede arrangementer vises stadig.',!r.syncOk);$('send').disabled=false;}catch(e){msg('uploadStatus',e.message,true);$('retryEvents').hidden=false;}}
 $('retryEvents').onclick=loadEvents;
 function makeJpeg(file){return new Promise((resolve,reject)=>{if(file.size>35*1024*1024)return reject(Error('Filen er for stor til at behandle: '+file.name));const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const scale=Math.min(1,1800/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);let out=c.toDataURL('image/jpeg',.88).split(',')[1];if(out.length>8*1024*1024)out=c.toDataURL('image/jpeg',.72).split(',')[1];resolve(out);}catch(e){reject(Error('Kunne ikke behandle '+file.name));}finally{URL.revokeObjectURL(url);}};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Kan ikke læse '+file.name+'. Prøv JPG eller PNG.'));};im.src=url;});}
+const MAX_VIDEO_BYTES=20*1024*1024;
+function isVideoFile(file){return /^video\//i.test(String(file.type||''))||/\.(mp4|mov)$/i.test(file.name);}
+function supportedVideo(file){return /\.(mp4|mov)$/i.test(file.name)||['video/mp4','video/quicktime'].includes(file.type);}
+function readVideo(file){return new Promise((resolve,reject)=>{
+ if(!supportedVideo(file))return reject(Error('Vælg en video i MP4- eller MOV-format.'));
+ if(file.size>MAX_VIDEO_BYTES)return reject(Error('Videoen er over 20 MB. Forkort videoen eller vælg en mindre fil.'));
+ if(file.size<32)return reject(Error('Videoen er tom eller ugyldig.'));
+ const reader=new FileReader();reader.onload=()=>{const data=String(reader.result||'').split(',')[1];if(data)resolve(data);else reject(Error('Kunne ikke læse videoen.'));};reader.onerror=()=>reject(Error('Kunne ikke læse videoen.'));reader.readAsDataURL(file);
+});}
+function mediaMime(value){return ['video/mp4','video/quicktime','image/jpeg'].includes(value)?value:'image/jpeg';}
+function isVideoMedia(p){return /^video\//.test(mediaMime(p.mime));}
 let pendingUpload=null,uploadRunning=false;
 const MAX_GROUP_CHARS=8.5*1024*1024,MAX_GROUP_FILES=5,MAX_PHOTO_CHARS=8*1024*1024,MAX_PARALLEL_GROUPS=2;
 function uploadKey(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');}
@@ -48,17 +60,19 @@ function setUploadBusy(busy){
  uploadRunning=busy;
  ['send','files','eventSelect','credit','comment','consent','search','filter','older','retryEvents'].forEach(id=>$(id).disabled=busy);
 }
-$('files').addEventListener('change',()=>{if(!uploadRunning){pendingUpload=null;$('progress').hidden=true;$('send').textContent='Indsend billeder';msg('uploadStatus','');}});
+$('files').addEventListener('change',()=>{if(!uploadRunning){pendingUpload=null;$('progress').hidden=true;$('send').textContent='Indsend billeder og videoer';msg('uploadStatus','');}});
 $('uploadForm').onsubmit=async ev=>{
  ev.preventDefault();if(uploadRunning)return;
  const files=Array.from($('files').files),id=$('eventSelect').value;
- if(!id||!files.length||!$('consent').checked){msg('uploadStatus','Vælg arrangement, billeder og bekræft vilkår.',true);return;}
- if(files.length>10){msg('uploadStatus','Vælg højst 10 billeder ad gangen.',true);return;}
+ if(!id||!files.length||!$('consent').checked){msg('uploadStatus','Vælg arrangement, billeder eller videoer, og bekræft vilkår.',true);return;}
+ if(files.length>10){msg('uploadStatus','Vælg højst 10 filer ad gangen.',true);return;}
  if(!pendingUpload||pendingUpload.eventId!==id){
-  pendingUpload={eventId:id,items:files.map(file=>({file,key:uploadKey(),done:false,error:''}))};
+  pendingUpload={eventId:id,items:files.map(file=>({file,video:isVideoFile(file),key:uploadKey(),done:false,error:''}))};
  }
  const upload=pendingUpload,total=upload.items.length,metadata={eventId:id,credit:$('credit').value,comment:$('comment').value,consent:true,website:$('website').value};
  const saved=()=>upload.items.filter(x=>x.done).length;
+ const videos=upload.items.filter(x=>x.video).length,noun=videos===0?'billeder':videos===total?'videoer':'filer';
+ const singular=videos===0?'billede':videos===total?'video':'fil';
  $('progress').hidden=false;$('progress').max=total;$('progress').value=saved();setUploadBusy(true);
  let group=[],size=0,preparing='',startedAt=Date.now();
  const inflight=new Set();
@@ -66,7 +80,7 @@ $('uploadForm').onsubmit=async ev=>{
  const timingEnabled=new URLSearchParams(location.search).get('maaling')==='1';
  const timingText=()=>timingEnabled?'\nKlargøring: '+(prepareMs/1000).toFixed(1)+' sek. · Overførsel og lagring: '+(requestMs/1000).toFixed(1)+' sek. · '+requestCount+' grupper (maks. '+peakRequests+' samtidige). Tiderne kan overlappe.':'';
  const updateStatus=()=>{
-  const counts=saved()+' af '+total+' billeder gemt.';
+  const counts=saved()+' af '+total+' '+noun+' gemt.';
   const sending=inflight.size?' '+inflight.size+' '+(inflight.size===1?'gruppe':'grupper')+' under overførsel.':'';
   msg('uploadStatus',counts+sending+(preparing?' Klargør '+preparing+' …':''));
  };
@@ -94,13 +108,23 @@ $('uploadForm').onsubmit=async ev=>{
    if(item.done)continue;item.error='';
    try{
     preparing=item.file.name;updateStatus();
+    if(item.video){
+     // Finish current photo batch before transferring a large video; photo-only uploads are unchanged.
+     await queueGroup();await Promise.all([...inflight]);
+     let data;const prepareSince=performance.now();try{data=await readVideo(item.file);}finally{prepareMs+=performance.now()-prepareSince;}
+     preparing='';msg('uploadStatus',saved()+' af '+total+' '+noun+' gemt. Overfører video: '+item.file.name+' …');
+     const videoSince=performance.now();requestCount++;peakRequests=Math.max(peakRequests,1);
+     try{const r=await call('uploadVideo',{...metadata,key:item.key,name:item.file.name,data});if(!r||r.ok!==true)throw Error('Videoen kunne ikke bekræftes. Prøv igen.');item.done=true;item.error='';}
+     finally{requestMs+=performance.now()-videoSince;}
+     $('progress').value=saved();updateStatus();continue;
+    }
     let data;const prepareSince=performance.now();
     try{data=await makeJpeg(item.file);}finally{prepareMs+=performance.now()-prepareSince;}
     if(data.length>MAX_PHOTO_CHARS)throw Error('Billedet er for stort. Vælg et mindre billede.');
     if(group.length&&(group.length>=MAX_GROUP_FILES||size+data.length>MAX_GROUP_CHARS))await queueGroup();
     group.push({item,data});size+=data.length;
     if(group.length>=MAX_GROUP_FILES)await queueGroup();
-   }catch(e){item.error=e.message||'Kunne ikke behandle billedet.';}
+   }catch(e){item.error=e.message||(item.video?'Kunne ikke behandle videoen.':'Kunne ikke behandle billedet.');}
   }
   preparing='';await queueGroup();updateStatus();
  }finally{
@@ -108,11 +132,11 @@ $('uploadForm').onsubmit=async ev=>{
   const count=saved(),failed=upload.items.filter(x=>!x.done);
   $('progress').value=count;
   if(!failed.length){
-   msg('uploadStatus',count+' af '+total+' billeder er indsendt på '+Math.max(1,Math.round((Date.now()-startedAt)/1000))+' sek. Tak for hjælpen!'+timingText());
-   $('files').value='';$('comment').value='';$('consent').checked=false;pendingUpload=null;$('send').textContent='Indsend billeder';
+   msg('uploadStatus',count+' af '+total+' '+noun+' er indsendt på '+Math.max(1,Math.round((Date.now()-startedAt)/1000))+' sek. Tak for hjælpen!'+timingText());
+   $('files').value='';$('comment').value='';$('consent').checked=false;pendingUpload=null;$('send').textContent='Indsend billeder og videoer';
   }else{
-   msg('uploadStatus',count+' af '+total+' billeder er indsendt.\n'+failed.map(x=>x.file.name+': '+(x.error||'Ikke indsendt')).join('\n')+'\nTryk på Prøv igen for at sende de resterende. Allerede bekræftede billeder sendes ikke igen.'+timingText(),true);
-   $('send').textContent='Prøv igen ('+failed.length+' '+(failed.length===1?'billede':'billeder')+')';
+   msg('uploadStatus',count+' af '+total+' '+noun+' er indsendt.\n'+failed.map(x=>x.file.name+': '+(x.error||'Ikke indsendt')).join('\n')+'\nTryk på Prøv igen for at sende de resterende. Allerede bekræftede filer sendes ikke igen.'+timingText(),true);
+   $('send').textContent='Prøv igen ('+failed.length+' '+(failed.length===1?singular:noun)+')';
   }
  }
 };
@@ -130,9 +154,10 @@ $('codeForm').onsubmit=async e=>{e.preventDefault();$('verify').disabled=true;tr
 $('logout').onclick=async()=>{const old=token;token='';$('adminPanel').hidden=true;$('loginPanel').hidden=false;$('codeForm').hidden=true;if(!$('rememberEmail').checked)$('email').value='';clearArchive();$('eventAdminList').replaceChildren();$('hiddenEvents').replaceChildren();closePreview();msg('loginStatus','Du er logget ud.');try{if(old)await call('logout',old);}catch(e){}};
 function adminError(e){msg('adminStatus',e.message||'Handlingen mislykkedes.',true);if(/login er udløbet|Log ind som administrator/.test(e.message)){$('logout').click();}}
 function b64blob(b64,mime='image/jpeg'){const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mime});}
-function closePreview(){if($('preview').open)$('preview').close();$('previewImg').removeAttribute('src');if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';previewBlob=null;}
+function closePreview(){if($('preview').open)$('preview').close();$('previewImg').removeAttribute('src');const v=$('previewVideo');v.pause();v.removeAttribute('src');v.load();v.hidden=true;$('videoError').hidden=true;if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';previewBlob=null;}
+$('previewVideo').onerror=()=>{if(!$('previewVideo').hidden&&$('previewVideo').getAttribute('src'))$('videoError').hidden=false;};
 $('closePreview').onclick=closePreview;$('preview').addEventListener('cancel',e=>{e.preventDefault();closePreview();});$('download').onclick=()=>{if(!previewBlob)return;const a=el('a');const u=URL.createObjectURL(previewBlob);a.href=u;a.download=previewFile;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);};
-async function showPhoto(id,btn){btn.disabled=true;const session=token;try{const r=await call('adminPhoto',session,id);if(token!==session)return;closePreview();previewBlob=b64blob(r.data);previewFile=r.name;previewUrl=URL.createObjectURL(previewBlob);$('previewName').textContent=r.name;$('previewImg').src=previewUrl;$('preview').showModal();}catch(e){adminError(e);}finally{btn.disabled=false;}}
+async function showPhoto(p,btn){btn.disabled=true;const session=token,epoch=archiveEpoch;try{const r=await call('adminPhoto',session,p.id);if(!archiveCurrent(session,epoch))return;closePreview();const mime=mediaMime(r.mime||p.mime),video=mime.startsWith('video/');previewBlob=b64blob(r.data,mime);previewFile=r.name;previewUrl=URL.createObjectURL(previewBlob);$('previewName').textContent=r.name;$('previewImg').hidden=video;$('previewVideo').hidden=!video;$('download').textContent=video?'Hent video':'Hent billede';if(video)$('previewVideo').src=previewUrl;else $('previewImg').src=previewUrl;$('preview').showModal();}catch(e){if(archiveCurrent(session,epoch))adminError(e);}finally{btn.disabled=false;}}
 function button(text,handler,cls){const b=el('button',text,cls);b.type='button';b.onclick=handler;return b;}
 
 function splitFolderTitle(value){const raw=String(value||'Arrangement'),m=raw.match(/^(.*?)\s*·\s*(\d{4}-\d{2}-\d{2})$/);return m?{name:m[1],date:fmt(m[2])}:{name:raw,date:''};}
@@ -147,23 +172,23 @@ function renderFolders(){
  const found=archiveFolders.filter(f=>!q||(String(f.title)+' '+prettyFolder(f.title)).toLowerCase().includes(q));
  for(const f of found){
   const t=splitFolderTitle(f.title),card=button('',()=>changeFolder(f.id,f.title),'folder-card');
-  card.setAttribute('aria-label','Åbn '+prettyFolder(f.title)+(Number.isFinite(f.count)?', '+f.count+' billeder':''));
+  card.setAttribute('aria-label','Åbn '+prettyFolder(f.title)+(Number.isFinite(f.count)?', '+f.count+' filer':''));
   const icon=el('span',null,'folder-icon');icon.setAttribute('aria-hidden','true');
   const label=el('span',null,'folder-info');label.append(el('strong',t.name));
   if(t.date)label.append(el('span',t.date,'small'));
-  if(Number.isFinite(f.count))label.append(el('span',f.count+' '+(f.count===1?'billede':'billeder'),'small'));
+  if(Number.isFinite(f.count))label.append(el('span',f.count+' '+(f.count===1?'fil':'filer'),'small'));
   const arrow=el('span','›','folder-chevron');arrow.setAttribute('aria-hidden','true');card.append(icon,label,arrow);grid.append(card);
  }
- if(!found.length)grid.append(el('div',q?'Ingen mapper matcher din søgning.':'Ingen billeder fundet.','empty gallery-empty'));
+ if(!found.length)grid.append(el('div',q?'Ingen mapper matcher din søgning.':'Ingen filer fundet.','empty gallery-empty'));
  const visiblePhotos=found.every(f=>Number.isFinite(f.count))?found.reduce((n,f)=>n+f.count,0):total;
- $('photoCount').textContent=found.length+' '+(found.length===1?'mappe':'mapper')+' · '+visiblePhotos+' '+(visiblePhotos===1?'billede':'billeder');
+ $('photoCount').textContent=found.length+' '+(found.length===1?'mappe':'mapper')+' · '+visiblePhotos+' '+(visiblePhotos===1?'fil':'filer');
 }
 function updateSelection(){
  const n=pickedPhotos.size,all=archivePhotos.length>0&&n===archivePhotos.length;
- $('selectionCount').textContent=n?n+' '+(n===1?'billede valgt':'billeder valgt'):'Ingen valgt';
+ $('selectionCount').textContent=n?n+' '+(n===1?'fil valgt':'filer valgt'):'Ingen valgt';
  $('selectPage').textContent=all?'Fjern alle markeringer':'Vælg alle på siden';$('selectPage').disabled=archiveBusy||!archivePhotos.length||zipBusy;
  $('downloadSelected').disabled=archiveBusy||!n||zipBusy;
- $('downloadSelected').textContent=zipBusy?'Henter …':n===1?'Hent valgt billede':n>1?'Hent '+n+' billeder (ZIP)':'Hent valgte';
+ $('downloadSelected').textContent=zipBusy?'Henter …':n===1?'Hent valgt fil':n>1?'Hent '+n+' filer (ZIP)':'Hent valgte';
  for(const cb of $('photoGrid').querySelectorAll('input[data-pick]')){cb.checked=pickedPhotos.has(cb.dataset.pick);cb.disabled=zipBusy;cb.closest('.gallery-card')?.classList.toggle('selected',cb.checked);}
 }
 function clearFolderRemarks(){
@@ -178,10 +203,10 @@ function renderFolderRemarks(photos,status,progress=''){
  box.replaceChildren(el('h3','Bemærkninger'+(status?' · '+status:'')));
  for(const [comment,count] of groups){
   const item=el('div',null,'folder-remark');
-  item.append(el('p',comment),el('div',count+' '+(count===1?'billede':'billeder'),'small'));box.append(item);
+  item.append(el('p',comment),el('div',count+' '+(count===1?'fil':'filer'),'small'));box.append(item);
  }
  if(progress)box.append(el('p',progress,'small'));
- else if(!groups.size)box.append(el('p','Ingen bemærkninger til billederne.','small'));
+ else if(!groups.size)box.append(el('p','Ingen bemærkninger til filerne.','small'));
  box.hidden=false;
 }
 async function loadFolderRemarks(r,session,epoch,folder,status,currentPage){
@@ -205,16 +230,17 @@ async function loadFolderRemarks(r,session,epoch,folder,status,currentPage){
 }
 function renderGallery(photos,session,epoch){
  const grid=$('photoGrid');grid.className='gallery-grid';grid.replaceChildren();let items=[];
- if(!photos.length)grid.append(el('div','Ingen billeder i mappen med den valgte status.','empty gallery-empty'));
+ if(!photos.length)grid.append(el('div','Ingen filer i mappen med den valgte status.','empty gallery-empty'));
  for(const p of photos){
   const card=el('article',null,'gallery-card');
-  const thumbnail=button('',()=>showPhoto(p.id,thumbnail),'gallery-thumb');thumbnail.setAttribute('aria-label','Vis '+p.name);
-  const placeholder=el('span','Henter miniature …');thumbnail.append(placeholder);items.push({p,thumbnail,placeholder});card.append(thumbnail);
+  const video=isVideoMedia(p);
+  const thumbnail=button('',()=>showPhoto(p,thumbnail),'gallery-thumb'+(video?' is-video':''));thumbnail.setAttribute('aria-label',(video?'Afspil ':'Vis ')+p.name);
+  const placeholder=el('span',video?'Video':'Henter miniature …');thumbnail.append(placeholder);items.push({p,thumbnail,placeholder});card.append(thumbnail);
   const body=el('div',null,'gallery-body'),name=el('div',p.name,'gallery-name');name.title=p.name;
   const meta=el('div',Math.round(Number(p.bytes)||0)/1024>=1024?((Number(p.bytes)||0)/1024/1024).toFixed(1)+' MB':Math.round((Number(p.bytes)||0)/1024)+' KB','gallery-meta');
   const check=el('label',null,'gallery-select'),cb=el('input');cb.type='checkbox';cb.dataset.pick=p.id;cb.setAttribute('aria-label','Vælg '+p.name);
   cb.onchange=()=>{if(cb.checked)pickedPhotos.add(p.id);else pickedPhotos.delete(p.id);updateSelection();};check.append(cb,document.createTextNode('Vælg'));
-  body.append(name,meta,check);
+  if(video)meta.textContent='Video · '+meta.textContent;body.append(name,meta,check);
   const st=el('select');st.setAttribute('aria-label','Status for '+p.name);['Ny','Udvalgt','Brugt'].forEach(v=>st.append(option(v,v)));st.value=p.status;
   st.onchange=async()=>{const old=p.status;st.disabled=true;try{await call('adminStatus',session,p.id,st.value);if(!archiveCurrent(session,epoch))return;p.status=st.value;msg('adminStatus','Status gemt.');if($('photoStatus').value)await loadPhotos();}catch(e){if(archiveCurrent(session,epoch)){st.value=old;adminError(e);}}finally{st.disabled=false;}};
   body.append(st);
@@ -228,7 +254,7 @@ function displayThumb(item,blob,session,epoch){
  if(!archiveCurrent(session,epoch)||!blob)return;
  const url=URL.createObjectURL(blob);thumbUrls.add(url);
  const im=el('img');im.alt=item.p.name;im.decoding='async';im.loading='lazy';
- im.onerror=()=>{if(thumbUrls.delete(url))URL.revokeObjectURL(url);im.remove();item.placeholder.hidden=false;item.placeholder.textContent='Tryk for at vise billedet';};
+ im.onerror=()=>{if(thumbUrls.delete(url))URL.revokeObjectURL(url);im.remove();item.placeholder.hidden=false;item.placeholder.textContent=isVideoMedia(item.p)?'Video':'Tryk for at vise billedet';};
  im.src=url;item.placeholder.hidden=true;item.thumbnail.append(im);
 }
 function resizePreview(blob){return new Promise((resolve,reject)=>{
@@ -248,7 +274,7 @@ async function loadGalleryThumbnails(items,session,epoch){
  }};
  await Promise.all([worker(),worker()]);if(!archiveCurrent(session,epoch))return;let f=0;
  const fill=async()=>{while(f<fallback.length&&archiveCurrent(session,epoch)){
-  const item=fallback[f++];try{const r=await call('adminPhoto',session,item.p.id);if(!archiveCurrent(session,epoch))return;const b=await resizePreview(b64blob(r.data));displayThumb(item,b,session,epoch);}
+  const item=fallback[f++];if(isVideoMedia(item.p)){item.placeholder.textContent='Video';continue;}try{const r=await call('adminPhoto',session,item.p.id);if(!archiveCurrent(session,epoch))return;const b=await resizePreview(b64blob(r.data));displayThumb(item,b,session,epoch);}
   catch(e){if(!archiveCurrent(session,epoch))return;item.placeholder.textContent='Tryk for at vise billedet';if(/login er udløbet|Log ind som administrator/.test(e.message)){adminError(e);return;}}
  }};
  await Promise.all([fill(),fill()]);
@@ -263,7 +289,7 @@ async function loadPhotos(){
   if(!selected){renderFolders();return;}
   if(page>0&&!r.photos.length&&total>0){page=Math.max(0,Math.ceil(total/30)-1);return loadPhotos();}
   const folder=archiveFolders.find(x=>x.id===selected);if(folder)archiveFolderName=folder.title;
-  $('folderHeading').textContent=prettyFolder(archiveFolderName);$('photoCount').textContent=total+' '+(total===1?'billede':'billeder');
+  $('folderHeading').textContent=prettyFolder(archiveFolderName);$('photoCount').textContent=total+' '+(total===1?'fil':'filer');
   archivePhotos=r.photos;loadFolderRemarks(r,session,epoch,selected,selectedStatus,page);renderGallery(archivePhotos,session,epoch);
   $('pagination').hidden=total<=30;$('prev').disabled=page===0;$('next').disabled=(page+1)*30>=total;$('pageInfo').textContent='Side '+(page+1)+' af '+Math.max(1,Math.ceil(total/30));
  }catch(e){if(archiveCurrent(session,epoch)){grid.replaceChildren(el('div','Billedarkivet kunne ikke hentes. Tryk på Opdater billedarkiv.','empty gallery-empty'));adminError(e);}}
@@ -273,7 +299,7 @@ $('refreshPhotos').onclick=()=>{page=0;loadPhotos();};$('folderSearch').oninput=
 $('selectPage').onclick=()=>{if(zipBusy)return;const all=archivePhotos.length&&pickedPhotos.size===archivePhotos.length;pickedPhotos.clear();if(!all)archivePhotos.forEach(p=>pickedPhotos.add(p.id));updateSelection();};
 function saveDownload(blob,name){const a=el('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
 async function downloadOriginal(p,btn){
- const session=token;btn.disabled=true;try{const r=await call('adminPhoto',session,p.id);if(token!==session)return;saveDownload(b64blob(r.data),r.name);}catch(e){if(token===session)adminError(e);}finally{btn.disabled=false;}
+ const session=token;btn.disabled=true;try{const r=await call('adminPhoto',session,p.id);if(token!==session)return;saveDownload(b64blob(r.data,mediaMime(r.mime||p.mime)),r.name);}catch(e){if(token===session)adminError(e);}finally{btn.disabled=false;}
 }
 function safeFileName(value){return String(value||'billede.jpg').replace(/[\/\\:*?"<>|\x00-\x1f\x7f]/g,'_').replace(/^\.+|[. ]+$/g,'').slice(0,160)||'billede.jpg';}
 const zipCrcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):c>>>1;return c>>>0;});
@@ -295,19 +321,19 @@ function storedZip(entries){
 }
 $('downloadSelected').onclick=async()=>{
  if(zipBusy||archiveBusy)return;const chosen=archivePhotos.filter(x=>pickedPhotos.has(x.id));if(!chosen.length)return;
- if(chosen.reduce((n,x)=>n+(Number(x.bytes)||0),0)>60*1024*1024){msg('adminStatus','De markerede billeder fylder over 60 MB. Vælg lidt færre ad gangen.',true);return;}
+ if(chosen.reduce((n,x)=>n+(Number(x.bytes)||0),0)>60*1024*1024){msg('adminStatus','De markerede filer fylder over 60 MB. Vælg lidt færre ad gangen.',true);return;}
  const session=token,epoch=archiveEpoch;zipBusy=true;updateSelection();let finished=0;
  const entries=[];
  try{
-  msg('adminStatus','Henter 0 af '+chosen.length+' billeder …');
+  msg('adminStatus','Henter 0 af '+chosen.length+' filer …');
   for(let i=0;i<chosen.length;i+=2){if(!archiveCurrent(session,epoch))return;
-   const batch=await Promise.all(chosen.slice(i,i+2).map(async p=>{const r=await call('adminPhoto',session,p.id);const blob=b64blob(r.data);const bytes=new Uint8Array(await blob.arrayBuffer());return {name:r.name,bytes};}));if(!archiveCurrent(session,epoch))return;
-   entries.push(...batch);finished+=batch.length;msg('adminStatus','Henter '+finished+' af '+chosen.length+' billeder …');
+   const batch=await Promise.all(chosen.slice(i,i+2).map(async p=>{const r=await call('adminPhoto',session,p.id);const mime=mediaMime(r.mime||p.mime),blob=b64blob(r.data,mime);const bytes=new Uint8Array(await blob.arrayBuffer());return {name:r.name,bytes,mime};}));if(!archiveCurrent(session,epoch))return;
+   entries.push(...batch);finished+=batch.length;msg('adminStatus','Henter '+finished+' af '+chosen.length+' filer …');
   }
   if(!archiveCurrent(session,epoch))return;
-  if(entries.length===1)saveDownload(new Blob([entries[0].bytes],{type:'image/jpeg'}),entries[0].name);
+  if(entries.length===1)saveDownload(new Blob([entries[0].bytes],{type:entries[0].mime}),entries[0].name);
   else saveDownload(storedZip(entries),safeFileName(prettyFolder(archiveFolderName))+'.zip');
-  msg('adminStatus',entries.length===1?'Billedet er klar til download.':entries.length+' billeder er samlet i én ZIP-fil.');
+  msg('adminStatus',entries.length===1?'Filen er klar til download.':entries.length+' filer er samlet i én ZIP-fil.');
  }catch(e){if(archiveCurrent(session,epoch))adminError(e);}finally{zipBusy=false;updateSelection();}
 };
 function renderAdminEvents(r){events=r.events;renderEvents();$('syncState').textContent=r.syncOk?'Automatisk feed og manuelle arrangementer':'Automatisk feed midlertidigt utilgængeligt';const list=$('eventAdminList');list.replaceChildren();r.events.slice().reverse().forEach(e=>{const row=el('div',null,'eventrow');const info=el('div');info.append(el('strong',label(e)),el('div',e.category,'small'));row.append(info,button('Skjul',async()=>{if(!confirm('Skjul arrangementet fra uploadlisten? Allerede indsendte billeder bevares.'))return;try{await call('adminHideEvent',token,e.id);await loadAdminEvents();}catch(err){adminError(err);}}));list.append(row);});const hidden=$('hiddenEvents');hidden.replaceChildren();if(!r.hidden.length)hidden.append(el('p','Ingen skjulte arrangementer.'));r.hidden.forEach(e=>{const row=el('div',null,'eventrow');row.append(el('div',fmt(e.date)+' · '+e.title),button('Gendan',async()=>{try{await call('adminRestoreEvent',token,e.id);await loadAdminEvents();}catch(err){adminError(err);}}));hidden.append(row);});}
