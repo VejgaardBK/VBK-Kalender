@@ -2,8 +2,8 @@
   "kind": "vbk-billedportal-v1",
   "clubId": 1564,
   "complete": true,
-  "generatedAt": "2026-12-30T05:56:24+00:00",
-  "tournamentFrom": "2026-12-16",
+  "generatedAt": "2026-12-31T05:55:03+00:00",
+  "tournamentFrom": "2026-12-17",
   "tournamentTo": "2027-06-30",
   "events": [
     {
@@ -435,6 +435,14 @@
       "title": "Stævne i Brønderslev",
       "date": "2027-01-23",
       "endDate": "2027-01-23",
+      "location": "",
+      "category": "Stævne"
+    },
+    {
+      "id": "bp-tournament-17920",
+      "title": "Stævne i Støvring",
+      "date": "2027-01-24",
+      "endDate": "2027-01-24",
       "location": "",
       "category": "Stævne"
     },
